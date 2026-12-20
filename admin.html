@@ -51,6 +51,178 @@ input:focus-visible{outline:0;box-shadow:inset 0 0 0 1.5px var(--a),0 0 0 4px rg
 .empty{padding:48px 24px;text-align:center;color:var(--t4);border-radius:20px;background:var(--surf)}
 .warn{padding:16px 18px;border-radius:14px;background:#FFFBEB;color:#92400E;font-size:14px;margin-bottom:20px}
 @media (prefers-reduced-motion:reduce){.it{animation:none}}
+/* ===== sign-in · 10 layouts ===== */
+body:not(.in-auth) #auth{display:none}
+body.in-auth .w{display:none}
+#auth{min-height:100dvh;position:relative}
+.au-f{display:grid;gap:14px;width:100%}
+.au-f .pw{position:relative}.au-f .pw input{padding-right:64px}
+.au-f .eye{position:absolute;right:6px;bottom:6px;height:32px;padding:0 10px;border:0;border-radius:8px;background:none;font:500 13px Inter,sans-serif;color:var(--t3);cursor:pointer}
+.au-f .eye:hover{background:var(--surf);color:var(--ink)}
+.au-f .btn{height:46px;font-size:15px}
+.au-f .er:empty{display:none}
+.au-lg{font:600 22px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;color:var(--ink);text-decoration:none}.au-lg span{color:var(--a)}
+.au-h{font:600 clamp(28px,3.4vw,40px)/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;margin:0}
+.au-p{margin:0;color:var(--t3);font-size:15px;line-height:1.5}
+.au-ft{font-size:13px;color:var(--t4)}.au-ft a{color:var(--t3)}
+@keyframes auIn{from{opacity:0;transform:translateY(10px)}}
+.au-in{animation:auIn .5s var(--e) both}
+/* 01 centered card */
+.l01 #auth{display:grid;place-items:center;padding:24px;background:radial-gradient(60% 50% at 50% 0%,#FCE7F3,transparent 70%),#fff}
+.l01 .bx{width:min(400px,100%);display:grid;gap:24px;justify-items:center;text-align:center}
+.l01 .cd{width:100%;padding:32px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(219,39,119,.35);text-align:left;display:grid;gap:20px}
+/* 02 split, pink panel */
+.l02 #auth{display:grid;grid-template-columns:1.1fr 1fr}
+.l02 .pn{position:relative;overflow:hidden;background:linear-gradient(160deg,#EC4899,#DB2777 50%,#9D174D);color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between}
+.l02 .pn .au-lg{color:#fff}.l02 .pn .au-lg span{color:#FBCFE8}
+.l02 .pn .big{position:absolute;right:-60px;bottom:-140px;font:700 520px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.06em;color:rgba(255,255,255,.12);pointer-events:none}
+.l02 .pn h2{position:relative;font:600 clamp(32px,3.6vw,52px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.035em;margin:0;max-width:440px}
+.l02 .fm{display:grid;place-items:center;padding:48px 24px}.l02 .fm .bx{width:min(380px,100%);display:grid;gap:24px}
+/* 03 dark with quote mark */
+.l03 #auth{background:#0A0A0A;color:#fff;display:grid;grid-template-columns:1fr minmax(340px,420px);gap:clamp(24px,6vw,96px);align-items:center;padding:clamp(24px,6vw,96px)}
+.l03 .au-lg{color:#fff}.l03 .q{position:relative}.l03 .q svg{width:clamp(96px,12vw,160px);height:auto;color:#DB2777;opacity:.55}
+.l03 .q p{font:600 clamp(28px,3.4vw,48px)/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;margin:20px 0 0;max-width:620px}
+.l03 .q p mark{background:#FCE7F3;color:#9D174D;border-radius:.14em .3em .2em .35em;padding:0 .12em}
+.l03 .cd{background:#fff;color:var(--ink);border-radius:24px;padding:32px;display:grid;gap:20px}
+.l03 .top{position:absolute;top:28px;left:clamp(24px,6vw,96px)}
+/* 04 minimal editorial */
+.l04 #auth{padding:clamp(24px,5vw,64px);display:grid;grid-template-rows:auto 1fr auto}
+.l04 .bx{align-self:center;width:min(440px,100%);display:grid;gap:28px}
+.l04 .au-h{font-size:clamp(44px,6vw,80px);letter-spacing:-.045em}.l04 .au-h em{font-style:normal;color:var(--a)}
+.l04 input[type=email],.l04 input[type=password],.l04 input[type=text]{border-radius:0;box-shadow:inset 0 -1px 0 var(--line2);padding:0 2px;height:48px;font-size:17px}
+.l04 input:focus-visible{box-shadow:inset 0 -2px 0 var(--a)}
+/* 05 glass over the carousel */
+.l05 #auth{position:relative;overflow:hidden;display:grid;place-items:center;padding:24px;background:#0A0A0A}
+.l05 .bg{position:absolute;inset:0;display:grid;align-content:center;padding:0 8vw;color:#fff;filter:blur(3px);opacity:.55}
+.l05 .bg p{font:600 clamp(32px,4.4vw,64px)/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;margin:0}
+.l05 .bg p mark{background:#FCE7F3;color:#9D174D;padding:0 .12em;border-radius:.2em}
+.l05 .bx{position:relative;width:min(400px,100%);padding:32px;border-radius:28px;background:rgba(255,255,255,.82);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);box-shadow:0 0 0 1px rgba(255,255,255,.5),0 40px 80px -30px rgba(0,0,0,.6);display:grid;gap:20px}
+/* 06 the book */
+.l06 #auth{display:grid;place-items:center;padding:24px;background:#F6F6F7}
+.l06 .bk{position:relative;width:min(420px,100%);display:grid;grid-template-columns:18px 1fr;border-radius:6px 18px 18px 6px;background:#fff;box-shadow:0 0 0 1px var(--line),0 1px 0 #fff inset,14px 24px 50px -24px rgba(0,0,0,.35);rotate:-1.5deg;transition:rotate .5s var(--e)}
+.l06 .bk:focus-within{rotate:0deg}
+.l06 .sp{border-radius:6px 0 0 6px;background:linear-gradient(90deg,#9D174D,#DB2777 60%,#EC4899)}
+.l06 .pg{padding:32px 32px 28px;display:grid;gap:20px}
+.l06 .no{font:500 12px Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--a)}
+/* 07 sheet from the bottom */
+.l07 #auth{display:flex;flex-direction:column;background:linear-gradient(180deg,#FDE8F1,#FFF1EA)}
+.l07 .tp{flex:1;display:grid;place-items:center;padding:48px 24px;text-align:center}
+.l07 .tp .au-h{font-size:clamp(40px,6vw,72px);letter-spacing:-.045em}
+.l07 .sh{width:min(560px,100%);margin:0 auto;padding:28px 32px 40px;border-radius:28px 28px 0 0;background:#fff;box-shadow:0 -20px 60px -30px rgba(219,39,119,.35);display:grid;gap:18px;animation:auUp .6s var(--e) both}
+.l07 .sh::before{content:"";justify-self:center;width:40px;height:5px;border-radius:5px;background:rgba(10,10,10,.12)}
+@keyframes auUp{from{transform:translateY(100%)}}
+/* 08 two steps */
+.l08 #auth{display:grid;place-items:center;padding:24px}
+.l08 .bx{width:min(400px,100%);display:grid;gap:24px}
+.l08 .who{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:999px;background:var(--surf);font-size:14px}
+.l08 .who b{flex:1;font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.l08 .who button{height:30px;padding:0 12px;border:0;border-radius:999px;background:#fff;font:500 13px Inter,sans-serif;cursor:pointer;box-shadow:0 0 0 1px var(--line)}
+.l08 .st{display:grid;gap:14px;animation:auSt .35s var(--e) both}@keyframes auSt{from{opacity:0;transform:translateX(12px)}}
+.l08 .dots{display:flex;gap:6px}.l08 .dots i{width:24px;height:4px;border-radius:4px;background:var(--line2)}.l08 .dots i.on{background:var(--a)}
+/* 09 oversized wordmark */
+.l09 #auth{display:grid;grid-template-rows:1fr auto;overflow:hidden}
+.l09 .wm{align-self:end;font:700 clamp(96px,22vw,340px)/.8 "Inter Tight",Inter,sans-serif;letter-spacing:-.07em;margin:0 0 -.08em -.04em;color:var(--ink);user-select:none}
+.l09 .wm span{color:var(--a)}
+.l09 .bar{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:24px clamp(24px,4vw,56px) 32px;border-top:1px solid var(--line)}
+.l09 .bar .au-f{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;width:min(760px,100%)}
+.l09 .bar .er{grid-column:1/-1}
+.l09 .top{position:absolute;top:24px;left:clamp(24px,4vw,56px);font-size:13px;color:var(--t4)}
+/* 10 sticky note */
+.l10 #auth{display:grid;place-items:center;padding:24px;background-color:#fff;background-image:radial-gradient(rgba(10,10,10,.12) 1px,transparent 1.3px);background-size:22px 22px}
+.l10 .nt{position:relative;width:min(380px,100%);padding:40px 30px 30px;background:#FCE7F3;border-radius:4px 4px 22px 4px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 20px 40px -20px rgba(157,23,77,.45),0 2px 4px rgba(157,23,77,.1);rotate:1.2deg;display:grid;gap:18px}
+.l10 .nt::before{content:"";position:absolute;top:-14px;left:50%;translate:-50% 0;width:110px;height:28px;background:rgba(255,255,255,.65);box-shadow:0 1px 3px rgba(0,0,0,.08);rotate:-3deg}
+.l10 .nt .au-h{font-size:30px;color:#4A1428}.l10 .nt .au-p{color:#7A2A4A}
+.l10 .nt input{background:rgba(255,255,255,.7)}
+/* 11 the shelf */
+.l11 #auth{display:grid;place-items:center;padding:24px;background:#fff}
+.l11 .bx{width:min(420px,100%);display:grid;gap:28px}
+.l11 .sh{display:flex;align-items:flex-end;gap:5px;height:150px;padding:0 6px;border-bottom:6px solid #EDE7E3;border-radius:2px}
+.l11 .sh i{flex:1;border-radius:4px 4px 1px 1px;box-shadow:inset -3px 0 0 rgba(0,0,0,.12),inset 2px 0 0 rgba(255,255,255,.2);transition:transform .35s var(--e)}
+.l11 .sh i:last-child{background:repeating-linear-gradient(0deg,#DB2777 0 14px,#BE185D 14px 16px)!important;transform:translateY(-14px) rotate(4deg);transform-origin:bottom left}
+.l11 .bx:focus-within .sh i:last-child{transform:translateY(-34px) rotate(9deg)}
+/* 12 marquee behind */
+.l12 #auth{position:relative;overflow:hidden;display:grid;place-items:center;padding:24px;background:#fff}
+.l12 .mq{position:absolute;left:0;right:0;display:flex;width:max-content;animation:auMq 30s linear infinite;font:700 clamp(90px,14vw,200px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px #F9A8D4;white-space:nowrap;pointer-events:none}
+.l12 .mq.a{top:8%}.l12 .mq.b{bottom:8%;animation-direction:reverse}
+@keyframes auMq{to{transform:translateX(-50%)}}
+.l12 .bx{position:relative;width:min(400px,100%);padding:32px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(0,0,0,.3);display:grid;gap:20px}
+/* 13 fanned cards */
+.l13 #auth{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:48px;padding:clamp(24px,6vw,96px);background:#FDF2F8}
+.l13 .fan{position:relative;height:360px}
+.l13 .fan figure{position:absolute;left:50%;top:50%;width:260px;margin:0;padding:22px;border-radius:20px;background:#fff;box-shadow:0 20px 40px -20px rgba(157,23,77,.35);translate:-50% -50%;display:grid;gap:14px}
+.l13 .fan figure:nth-child(1){rotate:-12deg;translate:-80% -46%}.l13 .fan figure:nth-child(2){rotate:7deg;translate:-22% -56%}.l13 .fan figure:nth-child(3){rotate:-2deg}
+.l13 .fan q{font:600 16px/1.3 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em;quotes:"“" "”"}
+.l13 .fan span{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--t3)}.l13 .fan span b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:#F3CFD6;color:#4A1428}
+.l13 .bx{width:min(380px,100%);display:grid;gap:24px}
+/* 14 letter */
+.l14 #auth{display:grid;place-items:center;padding:24px;background:#F6F1EE}
+.l14 .lt{position:relative;width:min(440px,100%);padding:56px 36px 32px;background:#FFFDFB;border-radius:6px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 24px 50px -28px rgba(80,40,20,.4);display:grid;gap:20px}
+.l14 .lt::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(90deg,#DB2777 0 18px,#fff 18px 26px,#0A0A0A 26px 44px,#fff 44px 52px);border-radius:6px 6px 0 0}
+.l14 .stp{position:absolute;top:22px;right:24px;width:54px;height:64px;border:2px dashed #F9A8D4;border-radius:4px;display:grid;place-items:center;font:700 26px/1 "Inter Tight",Inter,sans-serif;color:#DB2777;rotate:6deg}
+.l14 .au-h{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-style:italic;font-size:30px;letter-spacing:-.01em}
+/* 15 chat */
+.l15 #auth{display:grid;place-items:center;padding:24px;background:#fff}
+.l15 .bx{width:min(420px,100%);display:grid;gap:12px}
+.l15 .m{max-width:85%;padding:11px 15px;border-radius:18px 18px 18px 6px;background:#F4F4F5;font-size:15px;line-height:1.45;animation:auIn .4s var(--e) both}
+.l15 .m:nth-of-type(2){animation-delay:.25s}
+.l15 .av{width:32px;height:32px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 12px Inter,sans-serif}
+.l15 .au-f{margin-top:12px;padding:16px;border-radius:20px;box-shadow:0 0 0 1px var(--line);animation:auIn .4s var(--e) .5s both}
+/* 16 bento */
+.l16 #auth{display:grid;place-items:center;padding:24px;background:#F6F6F7}
+.l16 .gd{width:min(820px,100%);display:grid;grid-template-columns:1fr 1fr 1.3fr;grid-template-rows:auto auto;gap:12px}
+.l16 .t{border-radius:24px;background:#fff;padding:24px;box-shadow:0 0 0 1px var(--line)}
+.l16 .t1{display:flex;align-items:flex-end;min-height:150px}.l16 .t1 .au-lg{font-size:34px}
+.l16 .t2{background:#DB2777;color:#fff;display:grid;align-content:space-between}.l16 .t2 b{font:600 clamp(30px,5vw,52px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.04em}.l16 .t2 small{opacity:.8}
+.l16 .t3{grid-row:1/3;grid-column:3;display:grid;gap:20px;align-content:center}
+.l16 .t4{grid-column:1/3;background:#0A0A0A;color:#fff;font:600 22px/1.3 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em}.l16 .t4 mark{background:#FCE7F3;color:#9D174D;border-radius:.2em;padding:0 .1em}
+/* 17 all pink */
+.l17 #auth{display:grid;place-items:center;padding:24px;background:#DB2777;color:#fff}
+.l17 .bx{width:min(400px,100%);display:grid;gap:24px}
+.l17 .au-lg,.l17 .au-lg span{color:#fff}.l17 .au-p,.l17 label{color:rgba(255,255,255,.85)}
+.l17 input[type=email],.l17 input[type=password],.l17 input[type=text]{background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);color:#fff}
+.l17 input:focus-visible{box-shadow:inset 0 0 0 1.5px #fff,0 0 0 4px rgba(255,255,255,.25)}
+.l17 .eye{color:rgba(255,255,255,.85)}.l17 .eye:hover{background:rgba(255,255,255,.15);color:#fff}
+.l17 .btn-p{background:#fff;color:#9D174D}.l17 .btn-p:hover{background:#FCE7F3}
+.l17 .er{color:#fff;font-weight:500}
+/* 18 the testimonial band */
+.l18 #auth{display:grid;align-content:center;padding:clamp(16px,4vw,56px);background:#fff}
+.l18 .bd{position:relative;overflow:hidden;border-radius:32px;background:#0A0A0A;color:#fff;padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}
+.l18 .bd svg{position:absolute;top:36px;left:clamp(16px,4vw,56px);width:150px;height:150px;color:#DB2777;opacity:.5}
+.l18 .bd h1{position:relative;font:600 clamp(30px,3.6vw,48px)/1.15 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;margin:0;padding-top:60px}
+.l18 .bd h1 mark{background:#FCE7F3;color:#9D174D;border-radius:.14em .3em .2em .35em;padding:0 .12em}
+.l18 label{color:rgba(255,255,255,.8)}
+.l18 input[type=email],.l18 input[type=password],.l18 input[type=text]{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:#fff}
+.l18 .eye{color:rgba(255,255,255,.7)}.l18 .eye:hover{background:rgba(255,255,255,.1);color:#fff}.l18 .er{color:#FCA5A5}
+/* 19 aurora */
+.l19 #auth{position:relative;overflow:hidden;display:grid;place-items:center;padding:24px;background:#C81E6B}
+.l19 #auth::before{content:"";position:absolute;inset:-30%;background:radial-gradient(30% 35% at 30% 30%,#F472B6,transparent 70%),radial-gradient(28% 32% at 70% 60%,#FDBA9A,transparent 70%),radial-gradient(30% 35% at 40% 80%,#A855F7,transparent 70%);filter:blur(40px);animation:auAu 20s ease-in-out infinite alternate}
+@keyframes auAu{50%{transform:translate(6%,-4%) rotate(12deg)}100%{transform:translate(-5%,5%) rotate(-8deg)}}
+.l19 .bx{position:relative;width:min(400px,100%);padding:32px;border-radius:28px;background:#fff;box-shadow:0 40px 80px -30px rgba(80,0,40,.6);display:grid;gap:20px}
+/* 20 admin pass */
+.l20 #auth{display:grid;place-items:center;padding:24px;background:#F6F6F7;overflow:hidden}
+.l20 .ps{position:relative;width:min(360px,100%);margin-top:90px;border-radius:24px;background:#fff;box-shadow:0 0 0 1px var(--line),0 30px 60px -28px rgba(0,0,0,.35);transform-origin:50% -90px;animation:auSw 1.6s var(--e) both}
+@keyframes auSw{0%{rotate:-6deg}40%{rotate:3deg}70%{rotate:-1deg}100%{rotate:0deg}}
+.l20 .ps::before{content:"";position:absolute;left:50%;top:-90px;width:14px;height:90px;translate:-50% 0;background:repeating-linear-gradient(45deg,#DB2777 0 6px,#BE185D 6px 12px);border-radius:3px}
+.l20 .ps .hl{position:absolute;left:50%;top:14px;translate:-50% 0;width:54px;height:10px;border-radius:10px;background:#F6F6F7;box-shadow:inset 0 1px 2px rgba(0,0,0,.15)}
+.l20 .ps .hd{padding:40px 28px 18px;border-radius:24px 24px 0 0;background:linear-gradient(160deg,#FDE8F1,#FFF1EA);display:flex;align-items:center;gap:14px}
+.l20 .ps .hd i{width:56px;height:56px;border-radius:50%;background:#DB2777;color:#fff;display:grid;place-items:center;font:600 18px "Inter Tight",Inter,sans-serif;font-style:normal}
+.l20 .ps .hd small{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--a);font-weight:600}.l20 .ps .hd b{font:600 20px/1.2 "Inter Tight",Inter,sans-serif}
+.l20 .ps .au-f{padding:22px 28px 28px}
+@media (max-width:820px){.l13 #auth{grid-template-columns:1fr;padding:32px 20px}.l13 .fan{height:260px}.l13 .fan figure{width:200px}
+ .l16 .gd{grid-template-columns:1fr 1fr}.l16 .t3{grid-row:auto;grid-column:1/-1}.l16 .t4{grid-column:1/-1}
+ .l18 .bd{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.l12 .mq,.l19 #auth::before,.l20 .ps,.l15 .m,.l15 .au-f{animation:none}}
+/* explore bar */
+.lgbar{position:fixed;left:50%;bottom:12px;translate:-50% 0;z-index:90;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;background:#0A0A0A;color:#fff;font:500 13px Inter,sans-serif;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 12px 32px -12px rgba(0,0,0,.4);max-width:calc(100vw - 24px);overflow-x:auto}
+.lgbar span{flex:none;padding:0 8px 0 10px;opacity:.6;white-space:nowrap}.lgbar a{flex:none;color:#fff;text-decoration:none;padding:8px 10px;border-radius:999px}.lgbar a[aria-current]{background:#fff;color:#0A0A0A}.lgbar b{flex:none;padding:0 10px 0 6px;font-weight:500;white-space:nowrap}
+
+@media (max-width:820px){
+ .l02 #auth,.l03 #auth{grid-template-columns:1fr}
+ .l02 .pn{min-height:260px;padding:28px}.l02 .pn .big{font-size:320px;bottom:-90px}
+ .l03 #auth{padding:96px 20px 40px}.l03 .q p{font-size:26px}
+ .l09 .bar .au-f{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.au-in,.l07 .sh,.l08 .st{animation:none}.l06 .bk{transition:none}}
 </style>
 </head>
 <body>
@@ -77,12 +249,56 @@ async function api(path,opt={}){
  if(!r.ok)throw new Error(await r.text());return r.status==204?null:r.json().catch(()=>null)}
 async function refresh(){const r=await fetch(`${SB_URL}/auth/v1/token?grant_type=refresh_token`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:ses.refresh_token})});if(!r.ok){save(null);return}const j=await r.json();save({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at})}
 
-function login(msg=''){out.hidden=true;app.innerHTML=`<form class="lo card" novalidate><label>Email<input type="email" name="email" autocomplete="username" required></label><label>Password<input type="password" name="pw" autocomplete="current-password" required></label><div class="er" role="alert">${esc(msg)}</div><button class="btn btn-p" type="submit">Sign in</button></form>`;
- const f=app.querySelector('form');f.email.focus();
- f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;b.textContent='Signing in…';
-  const r=await fetch(`${SB_URL}/auth/v1/token?grant_type=password`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:f.email.value.trim(),password:f.pw.value})}).catch(()=>null);
-  if(!r||!r.ok){b.disabled=false;b.textContent='Sign in';f.querySelector('.er').textContent='That email and password don’t match.';return}
-  const j=await r.json();save({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at});list('pending')}}
+/* ===== sign-in · 10 layouts (explore) ===== */
+const auth=document.createElement('div');auth.id='auth';document.body.append(auth);
+const LG=['01','02','03','04','05','06','07','08','09','10'],LN={'01':'Centered card','02':'Pink split','03':'Dark quote','04':'Editorial','05':'Glass','06':'The book','07':'Bottom sheet','08':'Two steps','09':'Big wordmark','10':'Sticky note'};
+let LV=(location.hash.match(/l-(\d\d)/)||[])[1];if(!LN[LV])LV='01';
+const MK='<svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><circle cx="27" cy="64" r="19"/><circle cx="73" cy="64" r="19"/><path d="M8 64C8 38 22 20 44 12l4 8C32 28 26 40 27 50z"/><path d="M54 64C54 38 68 20 90 12l4 8C78 28 72 40 73 50z"/></svg>';
+const LOGO='<a class="au-lg" href="/">oktavia<span>.</span></a>';
+const fEmail='<label>Email<input type="email" name="email" autocomplete="username" required></label>',fPw='<label class="pw">Password<input type="password" name="pw" autocomplete="current-password" required><button type="button" class="eye" aria-label="Show password" aria-pressed="false">Show</button></label>';
+const ER=m=>`<div class="er" role="alert">${esc(m)}</div>`,GO=(t='Sign in',c='btn-p')=>`<button class="btn ${c}" type="submit">${t}</button>`;
+const FORM=(m,o={})=>`<form class="au-f" novalidate>${fEmail}${fPw}${ER(m)}${GO(o.t,o.c)}</form>`;
+const V={
+ '01':m=>`<div class="bx au-in">${LOGO}<div class="cd"><div><h1 class="au-h" style="font-size:28px">Welcome back</h1><p class="au-p">Sign in to review new testimonials.</p></div>${FORM(m)}</div><p class="au-ft"><a href="/">Back to the site</a></p></div>`,
+ '02':m=>`<div class="pn">${LOGO}<span class="big" aria-hidden="true">o.</span><h2>Every note, read before it goes up.</h2></div><div class="fm"><div class="bx au-in"><div><h1 class="au-h">Sign in</h1><p class="au-p">Review, approve and highlight testimonials.</p></div>${FORM(m)}</div></div>`,
+ '03':m=>`<div class="top">${LOGO}</div><div class="q au-in">${MK}<p>Kind words wait here until you <mark>say they can go up</mark>.</p></div><div class="cd au-in"><div><h1 class="au-h" style="font-size:26px">Sign in</h1><p class="au-p">Testimonials review</p></div>${FORM(m,{c:'btn-pk'})}</div>`,
+ '04':m=>`<div>${LOGO}</div><div class="bx au-in"><h1 class="au-h">Hi <em>Oktavia.</em></h1>${FORM(m,{t:'Continue'})}</div><p class="au-ft">Testimonials review · only you can sign in here.</p>`,
+ '05':m=>`<div class="bg" aria-hidden="true"><p>Oktavia is one of the most detail-oriented designers I’ve seen. She ensures <mark>every interaction is seamless</mark>.</p></div><div class="bx au-in">${LOGO}<div><h1 class="au-h" style="font-size:26px">Sign in to review</h1><p class="au-p">New notes are waiting behind this.</p></div>${FORM(m)}</div>`,
+ '06':m=>`<div class="bk au-in"><span class="sp" aria-hidden="true"></span><div class="pg"><span class="no">No. 10 · Testimonials</span><div><h1 class="au-h" style="font-size:30px">Open the guest book</h1><p class="au-p">Sign in to read what people wrote.</p></div>${FORM(m,{t:'Open',c:'btn-pk'})}</div></div>`,
+ '07':m=>`<div class="tp">${LOGO}<h1 class="au-h" style="margin-top:20px">Kind words,<br>first.</h1></div><div class="sh"><p class="au-p">Sign in to review testimonials.</p>${FORM(m)}</div>`,
+ '08':m=>`<div class="bx au-in">${LOGO}<div class="dots" aria-hidden="true"><i class="on"></i><i></i></div><div><h1 class="au-h" style="font-size:30px" data-t>Sign in</h1><p class="au-p" data-s>Start with your email.</p></div><form class="au-f" novalidate><div class="st" data-st1>${fEmail}</div><div class="st" data-st2 hidden><div class="who"><b data-em></b><button type="button" data-ch>Change</button></div>${fPw}</div>${ER(m)}${GO('Continue')}</form></div>`,
+ '09':m=>`<p class="top">Testimonials review</p><div class="wm" aria-hidden="true">oktavia<span>.</span></div><div class="bar"><h1 class="au-h" style="font-size:22px">Sign in</h1>${FORM(m)}</div>`,
+ '10':m=>`<div class="nt au-in"><div><h1 class="au-h">Note to self</h1><p class="au-p">Sign in, then read the new ones.</p></div>${FORM(m,{c:'btn-pk'})}</div>`
+};
+Object.assign(LN,{'11':'The shelf','12':'Marquee behind','13':'Fanned notes','14':'A letter','15':'Chat','16':'Bento','17':'All pink','18':'Testimonial band','19':'Aurora','20':'Admin pass'});LG.push('11','12','13','14','15','16','17','18','19','20');
+const SP=['#2563EB','#0F172A','#16A34A','#F59E0B','#0EA5E9','#7C3AED','#EA580C','#334155','#DB2777'];
+Object.assign(V,{
+ '11':m=>`<div class="bx au-in"><div class="sh" aria-hidden="true">${SP.map((c,i)=>`<i style="background:${c};height:${[88,100,76,94,82,100,70,90,96][i]}%"></i>`).join('')}</div><div>${LOGO}<h1 class="au-h" style="font-size:30px;margin-top:16px">Pull the last book</h1><p class="au-p">The pink one holds the testimonials. Sign in to open it.</p></div>${FORM(m,{c:'btn-pk'})}</div>`,
+ '12':m=>`<div class="mq a" aria-hidden="true">${'Kind words · '.repeat(8)}</div><div class="mq b" aria-hidden="true">${'Read first · '.repeat(8)}</div><div class="bx au-in">${LOGO}<div><h1 class="au-h" style="font-size:28px">Sign in</h1><p class="au-p">Review new testimonials.</p></div>${FORM(m,{c:'btn-pk'})}</div>`,
+ '13':m=>`<div class="fan" aria-hidden="true"><figure><q>A fast learner who adapts quickly to new challenges.</q><span><b>HR</b>Hamdani</span></figure><figure><q>A true collaborator.</q><span><b>RS</b>Rizal</span></figure><figure><q>One of the most detail-oriented designers I’ve seen.</q><span><b>EW</b>Emiryanza</span></figure></div><div class="bx au-in">${LOGO}<div><h1 class="au-h">Sign in</h1><p class="au-p">New notes are waiting to be read.</p></div>${FORM(m)}</div>`,
+ '14':m=>`<div class="lt au-in"><span class="stp" aria-hidden="true">o.</span><div><span class="au-ft">To: Oktavia</span><h1 class="au-h" style="margin-top:6px">You’ve got notes.</h1></div><p class="au-p">Sign in to read the testimonials people sent.</p>${FORM(m,{t:'Open the letters',c:'btn-pk'})}</div>`,
+ '15':m=>`<div class="bx"><span class="av" aria-hidden="true">OI</span><div class="m">Hi Oktavia 👋</div><div class="m">Sign in and I’ll show you the new notes.</div>${FORM(m)}</div>`,
+ '16':m=>`<div class="gd au-in"><div class="t t1">${LOGO}</div><div class="t t2"><small>Testimonials</small><b>Review</b></div><div class="t t3"><div><h1 class="au-h" style="font-size:26px">Sign in</h1><p class="au-p">Only you can approve what shows.</p></div>${FORM(m)}</div><div class="t t4">“She ensures <mark>every interaction is seamless</mark>.”</div></div>`,
+ '17':m=>`<div class="bx au-in">${LOGO}<div><h1 class="au-h">Sign in</h1><p class="au-p">Testimonials review</p></div>${FORM(m)}</div>`,
+ '18':m=>`<div class="bd au-in">${MK}<h1>Every note waits here until you <mark>say it can go up</mark>.</h1>${FORM(m,{c:'btn-pk'})}</div>`,
+ '19':m=>`<div class="bx au-in">${LOGO}<div><h1 class="au-h" style="font-size:28px">Welcome back</h1><p class="au-p">Sign in to review testimonials.</p></div>${FORM(m)}</div>`,
+ '20':m=>`<div class="ps"><span class="hl" aria-hidden="true"></span><div class="hd"><i aria-hidden="true">OI</i><div><small>Admin pass</small><b>Oktavia Isnania</b></div></div>${FORM(m,{c:'btn-pk'})}</div>`
+});
+LV='12';
+function login(msg=''){out.hidden=true;app.innerHTML='';document.body.className='in-auth l'+LV;auth.innerHTML=V[LV](msg);
+ const f=auth.querySelector('form'),b=f.querySelector('[type=submit]'),eye=f.querySelector('.eye');
+ eye.onclick=()=>{const s=f.pw.type=='password';f.pw.type=s?'text':'password';eye.textContent=s?'Hide':'Show';eye.setAttribute('aria-pressed',s);eye.setAttribute('aria-label',s?'Hide password':'Show password')};
+ const err=t=>{f.querySelector('.er').textContent=t};
+ let step=1;
+ if(LV=='08'){const s1=f.querySelector('[data-st1]'),s2=f.querySelector('[data-st2]'),dots=auth.querySelectorAll('.dots i');
+  const go=n=>{step=n;s1.hidden=n==2;s2.hidden=n==1;dots[1].classList.toggle('on',n==2);auth.querySelector('[data-s]').textContent=n==1?'Start with your email.':'Now your password.';auth.querySelector('[data-em]').textContent=f.email.value.trim();b.textContent=n==1?'Continue':'Sign in';(n==1?f.email:f.pw).focus()};
+  f.querySelector('[data-ch]').onclick=()=>go(1);f.dataset.next='1';f.addEventListener('submit',e=>{if(step==1){e.preventDefault();e.stopImmediatePropagation();if(!/^\S+@\S+\.\S+$/.test(f.email.value.trim())){err('Enter your email.');f.email.focus();return}err('');go(2)}},true)}
+ f.email.focus();
+ f.addEventListener('submit',async e=>{e.preventDefault();const em=f.email.value.trim(),pw=f.pw.value;if(!em||!pw){err('Enter your email and password.');(em?f.pw:f.email).focus();return}
+  b.disabled=true;const t=b.textContent;b.textContent='Signing in…';err('');
+  const r=await fetch(`${SB_URL}/auth/v1/token?grant_type=password`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:em,password:pw})}).catch(()=>null);
+  if(!r||!r.ok){b.disabled=false;b.textContent=t;err(r?'That email and password don’t match.':'Couldn’t reach the server. Try again.');f.pw.select();return}
+  const j=await r.json();save({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at});document.body.className='';auth.innerHTML='';list('pending')})}
 
 let rows=[],tab='pending';
 async function list(t){tab=t||tab;out.hidden=false;
