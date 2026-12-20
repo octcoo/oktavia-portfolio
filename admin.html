@@ -52,7 +52,9 @@ input:focus-visible{outline:0;box-shadow:inset 0 0 0 1.5px var(--a),0 0 0 4px rg
 .warn{padding:16px 18px;border-radius:14px;background:#FFFBEB;color:#92400E;font-size:14px;margin-bottom:20px}
 @media (prefers-reduced-motion:reduce){.it{animation:none}}
 
-.it .hlr{display:flex;justify-content:space-between;gap:12px}.it .hs{font-weight:500;font-size:12.5px;color:var(--a)}.it .hs.bad{color:#B91C1C}
+.it .hlw{position:relative;display:block}.it .hlw input{padding-right:270px}
+.it .hs{position:absolute;right:14px;top:50%;translate:0 -50%;max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;font-size:12.5px;color:var(--a);pointer-events:none}
+@media (max-width:560px){.it .hlw input{padding-right:110px}.it .hs{max-width:96px}}.it .hs.bad{color:#B91C1C}
 .it .hl input[aria-invalid=true]{box-shadow:inset 0 0 0 1.5px #DC2626}
 .oh{margin:-4px 0 14px;font-size:13.5px;color:var(--t3)}.oh .om{color:var(--a);font-weight:500;margin-left:6px}
 .it .or{display:flex;align-items:center;gap:10px;margin:-6px -6px 0;padding:4px 6px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--t4)}
@@ -326,7 +328,7 @@ function card(r){const q=MARK(r.message,r.highlight),h=q;
  const o=r.status=='approved'&&tab=='approved',n=o?shown().indexOf(r):0,tot=o?shown().length:0;
  return `<article class="it" data-id="${esc(r.id)}"${o?' draggable="true"':''}>${o?`<div class="or"><span class="gp" aria-hidden="true" title="Drag to reorder"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span><b class="no">${n+1}</b><span>of ${tot} on the site</span><span class="sp"></span><button type="button" class="mv" data-mv="-1" aria-label="Move ${esc(r.name)} up"${n==0?' disabled':''}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><button type="button" class="mv" data-mv="1" aria-label="Move ${esc(r.name)} down"${n==tot-1?' disabled':''}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button></div>`:''}<div class="hd">${r.photo_url?`<img class="av" src="${esc(r.photo_url)}" alt="">`:`<span class="av">${esc(init(r.name))}</span>`}<div><b>${esc(r.name)}</b><small>${esc(r.role)} at ${esc(r.company)}</small></div><time>${new Date(r.created_at).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}</time></div>
  <q>${h}</q>
- <label class="hl"><span class="hlr">Pink highlight <span class="hs" role="status"></span></span><small>Copy phrases from the note, separated by commas. Each one gets the pink marker on the site.</small><input type="text" name="hl" value="${esc(r.highlight||'')}" maxlength="400" placeholder="e.g. proactive professional, attention to detail, problem-solving"></label>
+ <label class="hl"><span class="hlr">Pink highlight</span><small>Copy phrases from the note, separated by commas. Each one gets the pink marker on the site.</small><span class="hlw"><input type="text" name="hl" value="${esc(r.highlight||'')}" maxlength="400" placeholder="e.g. proactive professional, attention to detail, problem-solving"><span class="hs" role="status" aria-live="polite"></span></span></label>
  <div class="ac">${r.status!='approved'?'<button class="btn btn-pk" data-a="approved">Approve</button>':''}${r.status!='hidden'?'<button class="btn btn-s" data-a="hidden">Hide</button>':''}${r.status=='hidden'?'<button class="btn btn-s" data-a="pending">Move to waiting</button>':''}<button class="btn btn-d" data-a="del">Delete</button><span class="msg" role="status"></span></div></article>`}
 
 app.addEventListener('click',async e=>{const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;draw();return}
@@ -345,7 +347,7 @@ app.addEventListener('click',async e=>{const t=e.target.closest('[data-t]');if(t
 const hlT=new WeakMap();
 app.addEventListener('input',e=>{const i=e.target.closest('[name=hl]');if(!i)return;const it=i.closest('.it'),r=rows.find(x=>x.id==it.dataset.id),s=it.querySelector('.hs');
  const ph=PH(i.value),bad=ph.filter(x=>!r.message.includes(x));it.querySelector('q').innerHTML=MARK(r.message,ph.filter(x=>r.message.includes(x)).join(','));
- clearTimeout(hlT.get(i));if(bad.length){s.className='hs bad';s.textContent=`Not found: “${bad[0]}”`;i.setAttribute('aria-invalid','true');return}
+ clearTimeout(hlT.get(i));if(bad.length){s.className='hs bad';s.textContent=`Not found: “${bad[0]}”`;s.title=s.textContent;i.setAttribute('aria-invalid','true');return}
  i.removeAttribute('aria-invalid');s.className='hs';s.textContent='';
  hlT.set(i,setTimeout(async()=>{const hl=ph.length?ph.join(', '):null;if(hl===(r.highlight||null))return;s.textContent='Saving…';
   try{await api(`/rest/v1/testimonials?id=eq.${encodeURIComponent(r.id)}`,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({highlight:hl})});r.highlight=hl;if(PH(i.value).join(', ')===(hl||''))s.textContent='Saved';setTimeout(()=>{if(s.textContent=='Saved')s.textContent=''},1800)}
