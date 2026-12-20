@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Testimonials · review</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0A0A0A;--t2:#3F3F3F;--t3:#5E5E5E;--t4:#737373;--line:rgba(10,10,10,.08);--line2:rgba(10,10,10,.14);--surf:#F6F6F7;--a:#DB2777;--e:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+body{margin:0;font:400 15px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+.w{max-width:880px;margin:0 auto;padding:40px 24px 80px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:32px}
+.lg{font:600 22px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;color:var(--ink);text-decoration:none}.lg span{color:var(--a)}
+h1{font:600 clamp(28px,4vw,40px)/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;margin:0 0 8px}
+.sub{color:var(--t3);margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:999px;font:500 14px Inter,sans-serif;cursor:pointer;transition:transform .15s var(--e),background-color .2s ease}
+.btn:active{transform:scale(.97)}.btn[disabled]{opacity:.5;pointer-events:none}
+.btn-p{background:var(--ink);color:#fff}.btn-p:hover{background:#262626}
+.btn-pk{background:var(--a);color:#fff}.btn-pk:hover{background:#BE185D}
+.btn-s{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line2)}.btn-s:hover{background:var(--surf)}
+.btn-d{background:#fff;color:#B91C1C;box-shadow:0 0 0 1px rgba(185,28,28,.25)}.btn-d:hover{background:#FEF2F2}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.card{border-radius:20px;box-shadow:0 0 0 1px var(--line);padding:24px}
+form.lo{max-width:400px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:13px;font-weight:500;color:var(--t2)}
+input[type=email],input[type=password],input[type=text]{height:44px;border:0;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line2);padding:0 14px;font:400 15px Inter,sans-serif;width:100%}
+input:focus-visible{outline:0;box-shadow:inset 0 0 0 1.5px var(--a),0 0 0 4px rgba(219,39,119,.14)}
+.er{color:#B91C1C;font-size:13.5px;min-height:1em}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--surf);width:max-content;margin-bottom:20px}
+.tabs button{height:36px;padding:0 16px;border:0;border-radius:999px;background:none;font:500 14px Inter,sans-serif;color:var(--t3);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px var(--line)}
+.tabs b{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:rgba(10,10,10,.06);font-size:12px;font-weight:600;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.tabs [aria-selected=true] b{background:#FCE7F3;color:#9D174D}
+.list{display:grid;gap:12px}
+.it{display:grid;gap:16px;border-radius:20px;box-shadow:0 0 0 1px var(--line);padding:22px;animation:in .3s var(--e) both}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.it .hd{display:flex;align-items:center;gap:12px}
+.it .av{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;background:#F3CFD6;color:#4A1428;display:grid;place-items:center;font-weight:600}
+.it .hd b{display:block}.it .hd small{display:block;color:var(--t4);font-size:13px}
+.it .hd time{margin-left:auto;font-size:12.5px;color:var(--t4);white-space:nowrap}
+.it q{font:600 19px/1.35 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;quotes:"“" "”";overflow-wrap:anywhere}
+.it mark{background:#FCE7F3;color:#9D174D;border-radius:4px;padding:0 2px}
+.it .hl{display:grid;gap:6px}.it .hl small{color:var(--t4);font-size:12.5px;font-weight:400}
+.it .ac{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.it .ac .msg{font-size:13px;color:var(--t4);margin-left:auto}
+.empty{padding:48px 24px;text-align:center;color:var(--t4);border-radius:20px;background:var(--surf)}
+.warn{padding:16px 18px;border-radius:14px;background:#FFFBEB;color:#92400E;font-size:14px;margin-bottom:20px}
+@media (prefers-reduced-motion:reduce){.it{animation:none}}
+</style>
+</head>
+<body>
+<div class="w">
+  <header><a class="lg" href="/">oktavia<span>.</span></a><button class="btn btn-s" id="out" hidden>Sign out</button></header>
+  <h1>Testimonials</h1>
+  <p class="sub">Approve a note and it joins the carousel on the home page right away. Hidden notes stay saved but never show.</p>
+  <div id="app"></div>
+</div>
+<script>
+/* Same values as in index.html */
+const SB_URL='https://dyaulfjrftcmpuergozi.supabase.co',SB_KEY='sb_publishable_eOnWsShkTCGncEvpY41ljg_MvCGiA38';
+const app=document.getElementById('app'),out=document.getElementById('out');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const init=n=>String(n).trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase();
+let ses=null;try{ses=JSON.parse(sessionStorage.getItem('tw-ses')||'null')}catch(_){}
+const save=s=>{ses=s;try{s?sessionStorage.setItem('tw-ses',JSON.stringify(s)):sessionStorage.removeItem('tw-ses')}catch(_){}};
+const hdr=()=>({apikey:SB_KEY,Authorization:'Bearer '+ses.access_token,'Content-Type':'application/json'});
+
+async function api(path,opt={}){
+ if(ses&&ses.expires_at*1000<Date.now()+30000)await refresh();
+ const r=await fetch(SB_URL+path,{...opt,headers:{...hdr(),...(opt.headers||{})}});
+ if(r.status==401){save(null);login('Your session ended. Sign in again.');throw new Error('auth')}
+ if(!r.ok)throw new Error(await r.text());return r.status==204?null:r.json().catch(()=>null)}
+async function refresh(){const r=await fetch(`${SB_URL}/auth/v1/token?grant_type=refresh_token`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:ses.refresh_token})});if(!r.ok){save(null);return}const j=await r.json();save({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at})}
+
+function login(msg=''){out.hidden=true;app.innerHTML=`<form class="lo card" novalidate><label>Email<input type="email" name="email" autocomplete="username" required></label><label>Password<input type="password" name="pw" autocomplete="current-password" required></label><div class="er" role="alert">${esc(msg)}</div><button class="btn btn-p" type="submit">Sign in</button></form>`;
+ const f=app.querySelector('form');f.email.focus();
+ f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;b.textContent='Signing in…';
+  const r=await fetch(`${SB_URL}/auth/v1/token?grant_type=password`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:f.email.value.trim(),password:f.pw.value})}).catch(()=>null);
+  if(!r||!r.ok){b.disabled=false;b.textContent='Sign in';f.querySelector('.er').textContent='That email and password don’t match.';return}
+  const j=await r.json();save({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at});list('pending')}}
+
+let rows=[],tab='pending';
+async function list(t){tab=t||tab;out.hidden=false;
+ try{rows=await api('/rest/v1/testimonials?select=*&order=created_at.desc')}catch(e){if(e.message!='auth')app.innerHTML=`<div class="warn">Couldn’t load the notes. ${esc(e.message).slice(0,200)}</div>`;return}
+ draw()}
+function draw(){const c=s=>rows.filter(r=>r.status==s).length,L={pending:'Waiting',approved:'Showing',hidden:'Hidden'};
+ const v=rows.filter(r=>r.status==tab);
+ app.innerHTML=`<div class="tabs" role="tablist">${Object.keys(L).map(k=>`<button role="tab" data-t="${k}" aria-selected="${k==tab}">${L[k]}<b>${c(k)}</b></button>`).join('')}</div>
+ <div class="list">${v.length?v.map(card).join(''):`<div class="empty">${tab=='pending'?'No new notes. They’ll show up here when someone writes one.':'Nothing here yet.'}</div>`}</div>`}
+function card(r){const q=esc(r.message),h=r.highlight&&r.message.includes(r.highlight)?q.replace(esc(r.highlight),`<mark>${esc(r.highlight)}</mark>`):q;
+ return `<article class="it" data-id="${esc(r.id)}"><div class="hd">${r.photo_url?`<img class="av" src="${esc(r.photo_url)}" alt="">`:`<span class="av">${esc(init(r.name))}</span>`}<div><b>${esc(r.name)}</b><small>${esc(r.role)} at ${esc(r.company)}</small></div><time>${new Date(r.created_at).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}</time></div>
+ <q>${h}</q>
+ <label class="hl">Pink highlight <small>Copy a phrase from the note. It gets the pink marker on the site.</small><input type="text" name="hl" value="${esc(r.highlight||'')}" maxlength="120" placeholder="e.g. turns messy briefs into calm, clear flows"></label>
+ <div class="ac">${r.status!='approved'?'<button class="btn btn-pk" data-a="approved">Approve</button>':'<button class="btn btn-p" data-a="save">Save highlight</button>'}${r.status!='hidden'?'<button class="btn btn-s" data-a="hidden">Hide</button>':''}${r.status=='hidden'?'<button class="btn btn-s" data-a="pending">Move to waiting</button>':''}<button class="btn btn-d" data-a="del">Delete</button><span class="msg" role="status"></span></div></article>`}
+
+app.addEventListener('click',async e=>{const t=e.target.closest('[data-t]');if(t){tab=t.dataset.t;draw();return}
+ const b=e.target.closest('[data-a]');if(!b)return;const it=b.closest('.it'),id=it.dataset.id,r=rows.find(x=>x.id==id),a=b.dataset.a,msg=it.querySelector('.msg');
+ let hl=it.querySelector('[name=hl]').value.trim()||null;if(hl&&!r.message.includes(hl)){msg.textContent='The highlight must be copied exactly from the note.';return}
+ if(a=='del'&&!confirm(`Delete ${r.name}’s note for good? This can’t be undone.`))return;
+ it.querySelectorAll('button').forEach(x=>x.disabled=true);msg.textContent='Saving…';
+ try{
+  if(a=='del'){await api(`/rest/v1/testimonials?id=eq.${encodeURIComponent(id)}`,{method:'DELETE'});
+   const m=(r.photo_url||'').split('/object/public/testimonial-photos/')[1];if(m)await api(`/storage/v1/object/testimonial-photos/${m}`,{method:'DELETE'}).catch(()=>{})}
+  else{const body={highlight:hl};if(a!='save'){body.status=a;body.approved_at=a=='approved'?new Date().toISOString():null}
+   await api(`/rest/v1/testimonials?id=eq.${encodeURIComponent(id)}`,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(body)})}
+  await list()}catch(err){if(err.message!='auth'){msg.textContent='Couldn’t save. Try again.';it.querySelectorAll('button').forEach(x=>x.disabled=false)}}});
+out.onclick=async()=>{fetch(`${SB_URL}/auth/v1/logout`,{method:'POST',headers:hdr()}).catch(()=>{});save(null);login()};
+
+if(!SB_URL)app.innerHTML='<div class="warn">Supabase isn’t connected yet. Add the Project URL and anon key at the top of this file and in index.html.</div>';
+else ses?list('pending'):login();
+</script>
+</body>
+</html>
