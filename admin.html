@@ -51,6 +51,15 @@ input:focus-visible{outline:0;box-shadow:inset 0 0 0 1.5px var(--a),0 0 0 4px rg
 .empty{padding:48px 24px;text-align:center;color:var(--t4);border-radius:20px;background:var(--surf)}
 .warn{padding:16px 18px;border-radius:14px;background:#FFFBEB;color:#92400E;font-size:14px;margin-bottom:20px}
 @media (prefers-reduced-motion:reduce){.it{animation:none}}
+
+.oh{margin:-4px 0 14px;font-size:13.5px;color:var(--t3)}.oh .om{color:var(--a);font-weight:500;margin-left:6px}
+.it .or{display:flex;align-items:center;gap:10px;margin:-6px -6px 0;padding:4px 6px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--t4)}
+.it .or .gp{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;color:var(--t4);cursor:grab}.it .or .gp:hover{background:var(--surf);color:var(--ink)}
+.it .or .no{min-width:26px;height:26px;padding:0 8px;border-radius:999px;background:#FCE7F3;color:#9D174D;display:grid;place-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+.it .or .sp{flex:1}
+.it .or .mv{width:34px;height:34px;border:0;border-radius:10px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line2);display:grid;place-items:center;cursor:pointer;transition:background-color .2s ease,transform .15s var(--e)}
+.it .or .mv:hover{background:var(--surf)}.it .or .mv:active{transform:scale(.94)}.it .or .mv:disabled{opacity:.35;pointer-events:none}
+.ord .it{transition:box-shadow .2s ease}.ord .it.dg{opacity:.5;box-shadow:0 0 0 2px var(--a)}
 /* ===== sign-in · 10 layouts ===== */
 body:not(.in-auth) #auth{display:none}
 body.in-auth .w{display:none}
@@ -304,12 +313,14 @@ let rows=[],tab='pending';
 async function list(t){tab=t||tab;out.hidden=false;
  try{rows=await api('/rest/v1/testimonials?select=*&order=created_at.desc')}catch(e){if(e.message!='auth')app.innerHTML=`<div class="warn">Couldn’t load the notes. ${esc(e.message).slice(0,200)}</div>`;return}
  draw()}
+const shown=()=>rows.filter(r=>r.status=='approved').sort((a,b)=>(a.position??1e9)-(b.position??1e9)||String(a.approved_at||'').localeCompare(String(b.approved_at||''))||String(a.created_at).localeCompare(String(b.created_at)));
 function draw(){const c=s=>rows.filter(r=>r.status==s).length,L={pending:'Waiting',approved:'Showing',hidden:'Hidden'};
- const v=rows.filter(r=>r.status==tab);
+ const v=tab=='approved'?shown():rows.filter(r=>r.status==tab);
  app.innerHTML=`<div class="tabs" role="tablist">${Object.keys(L).map(k=>`<button role="tab" data-t="${k}" aria-selected="${k==tab}">${L[k]}<b>${c(k)}</b></button>`).join('')}</div>
- <div class="list">${v.length?v.map(card).join(''):`<div class="empty">${tab=='pending'?'No new notes. They’ll show up here when someone writes one.':'Nothing here yet.'}</div>`}</div>`}
+ ${tab=='approved'&&v.length>1?`<p class="oh">This is the order on the site. Drag a card by its handle, or use the arrows. Changes save on their own. <span class="om" role="status"></span></p>`:''}<div class="list${tab=='approved'?' ord':''}">${v.length?v.map(card).join(''):`<div class="empty">${tab=='pending'?'No new notes. They’ll show up here when someone writes one.':'Nothing here yet.'}</div>`}</div>`}
 function card(r){const q=esc(r.message),h=r.highlight&&r.message.includes(r.highlight)?q.replace(esc(r.highlight),`<mark>${esc(r.highlight)}</mark>`):q;
- return `<article class="it" data-id="${esc(r.id)}"><div class="hd">${r.photo_url?`<img class="av" src="${esc(r.photo_url)}" alt="">`:`<span class="av">${esc(init(r.name))}</span>`}<div><b>${esc(r.name)}</b><small>${esc(r.role)} at ${esc(r.company)}</small></div><time>${new Date(r.created_at).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}</time></div>
+ const o=r.status=='approved'&&tab=='approved',n=o?shown().indexOf(r):0,tot=o?shown().length:0;
+ return `<article class="it" data-id="${esc(r.id)}"${o?' draggable="true"':''}>${o?`<div class="or"><span class="gp" aria-hidden="true" title="Drag to reorder"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg></span><b class="no">${n+1}</b><span>of ${tot} on the site</span><span class="sp"></span><button type="button" class="mv" data-mv="-1" aria-label="Move ${esc(r.name)} up"${n==0?' disabled':''}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button><button type="button" class="mv" data-mv="1" aria-label="Move ${esc(r.name)} down"${n==tot-1?' disabled':''}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button></div>`:''}<div class="hd">${r.photo_url?`<img class="av" src="${esc(r.photo_url)}" alt="">`:`<span class="av">${esc(init(r.name))}</span>`}<div><b>${esc(r.name)}</b><small>${esc(r.role)} at ${esc(r.company)}</small></div><time>${new Date(r.created_at).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}</time></div>
  <q>${h}</q>
  <label class="hl">Pink highlight <small>Copy a phrase from the note. It gets the pink marker on the site.</small><input type="text" name="hl" value="${esc(r.highlight||'')}" maxlength="120" placeholder="e.g. turns messy briefs into calm, clear flows"></label>
  <div class="ac">${r.status!='approved'?'<button class="btn btn-pk" data-a="approved">Approve</button>':'<button class="btn btn-p" data-a="save">Save highlight</button>'}${r.status!='hidden'?'<button class="btn btn-s" data-a="hidden">Hide</button>':''}${r.status=='hidden'?'<button class="btn btn-s" data-a="pending">Move to waiting</button>':''}<button class="btn btn-d" data-a="del">Delete</button><span class="msg" role="status"></span></div></article>`}
@@ -322,9 +333,21 @@ app.addEventListener('click',async e=>{const t=e.target.closest('[data-t]');if(t
  try{
   if(a=='del'){await api(`/rest/v1/testimonials?id=eq.${encodeURIComponent(id)}`,{method:'DELETE'});
    const m=(r.photo_url||'').split('/object/public/testimonial-photos/')[1];if(m)await api(`/storage/v1/object/testimonial-photos/${m}`,{method:'DELETE'}).catch(()=>{})}
-  else{const body={highlight:hl};if(a!='save'){body.status=a;body.approved_at=a=='approved'?new Date().toISOString():null}
+  else{const body={highlight:hl};if(a!='save'){body.status=a;body.approved_at=a=='approved'?new Date().toISOString():null;body.position=a=='approved'?Math.max(0,...shown().map(x=>x.position||0))+1:null}
    await api(`/rest/v1/testimonials?id=eq.${encodeURIComponent(id)}`,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify(body)})}
   await list()}catch(err){if(err.message!='auth'){msg.textContent='Couldn’t save. Try again.';it.querySelectorAll('button').forEach(x=>x.disabled=false)}}});
+
+/* order of the notes on the site */
+async function reorder(ids,focusId,dir){const m=app.querySelector('.om');const ch=[];ids.forEach((id,i)=>{const r=rows.find(x=>x.id==id);if(r.position!==i+1){r.position=i+1;ch.push(r)}});
+ draw();if(focusId){const b=app.querySelector(`.it[data-id="${focusId}"] [data-mv="${dir}"]`)||app.querySelector(`.it[data-id="${focusId}"] .mv:not([disabled])`);b&&b.focus()}
+ if(!ch.length)return;const s=app.querySelector('.om');if(s)s.textContent='Saving…';
+ try{await Promise.all(ch.map(r=>api(`/rest/v1/testimonials?id=eq.${encodeURIComponent(r.id)}`,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({position:r.position})})));const s2=app.querySelector('.om');if(s2){s2.textContent='Order saved.';setTimeout(()=>{if(s2.textContent=='Order saved.')s2.textContent=''},2000)}}
+ catch(e){if(e.message!='auth'){const s2=app.querySelector('.om');if(s2)s2.textContent='Couldn’t save the order. Try again.';list()}}}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(!b)return;e.stopPropagation();const id=b.closest('.it').dataset.id,ids=shown().map(r=>r.id),i=ids.indexOf(id),j=i+ +b.dataset.mv;if(j<0||j>=ids.length)return;[ids[i],ids[j]]=[ids[j],ids[i]];reorder(ids,id,b.dataset.mv)},true);
+let dragId=null;
+app.addEventListener('dragstart',e=>{const it=e.target.closest('.ord .it');if(!it||!e.target.closest('.it')||document.activeElement?.matches('input'))return;dragId=it.dataset.id;it.classList.add('dg');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragId)});
+app.addEventListener('dragover',e=>{if(!dragId)return;const it=e.target.closest('.ord .it');if(!it||it.dataset.id==dragId)return;e.preventDefault();const r=it.getBoundingClientRect(),after=e.clientY>r.top+r.height/2;const d=app.querySelector(`.it[data-id="${dragId}"]`);if(after)it.after(d);else it.before(d)});
+app.addEventListener('dragend',()=>{if(!dragId)return;const ids=[...app.querySelectorAll('.ord .it')].map(x=>x.dataset.id);dragId=null;reorder(ids)});
 out.onclick=async()=>{fetch(`${SB_URL}/auth/v1/logout`,{method:'POST',headers:hdr()}).catch(()=>{});save(null);login()};
 
 if(!SB_URL)app.innerHTML='<div class="warn">Supabase isn’t connected yet. Add the Project URL and anon key at the top of this file and in index.html.</div>';

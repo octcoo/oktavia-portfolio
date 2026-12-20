@@ -998,7 +998,7 @@ const H=SB_URL?{apikey:SB_KEY}:null;
 
 /* approved notes join the carousel */
 const PAL=[['#D6E6F2','#17324A'],['#F3CFD6','#4A1428'],['#F2E3A6','#3D3210'],['#DCCFF0','#2A1D45'],['#DCE6D8','#1F3A24'],['#F8DCCB','#4A2A14']];
-if(H)fetch(`${SB_URL}/rest/v1/testimonials?status=eq.approved&select=name,role,company,message,photo_url,highlight&order=approved_at.asc.nullslast,created_at.asc`,{headers:H}).then(r=>r.ok?r.json():[]).then(rows=>{if(!rows.length)return;
+if(H)fetch(`${SB_URL}/rest/v1/testimonials?status=eq.approved&select=name,role,company,message,photo_url,highlight&order=position.asc.nullslast,approved_at.asc.nullslast,created_at.asc`,{headers:H}).then(r=>r.ok?r.json():[]).then(rows=>{if(!rows.length)return;
  TM.set(rows.map((x,j)=>{const p=PAL[j%PAL.length],q=esc(x.message),h=x.highlight&&x.message.includes(x.highlight)?esc(x.highlight):'';return{q,h,img:/^https:\/\//.test(x.photo_url||'')?x.photo_url:'',n:esc(x.name),r:`${esc(x.role)} at ${esc(x.company)}`,i:esc(init(x.name)),bg:p[0],fg:p[1]}}))}).catch(()=>{});
 
 /* photo → square webp, 320px */
