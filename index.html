@@ -1048,7 +1048,7 @@ function open(){const band=tmE.querySelector('.band');if(!band||band.querySelect
  band.append(o);window.TMhold=true;TM.pause(true);chip.classList.add('hid');cb.setAttribute('aria-expanded','true');
  const f=o.querySelector('form'),ta=f.elements.msg,cn=f.querySelector('[data-cn]'),ph=f.querySelector('[data-ph]'),pk=f.querySelector('.pk'),rm=f.querySelector('[data-rm]'),pt=f.querySelector('[data-pt]');let img=null,errs={},step=1;
  /* on small screens the band grows to fit the form, so nothing scrolls inside it */
- const fit=()=>{band.style.minHeight='';if(o.scrollHeight>band.clientHeight+1)band.style.minHeight=o.scrollHeight+'px'};const ro=new ResizeObserver(fit);ro.observe(o.querySelector('form'));fit();
+ const fit=()=>{band.style.minHeight='';const f2=o.querySelector('form');if(!f2)return;const bot=Math.max(f2.getBoundingClientRect().bottom,...[...f2.children].map(c=>c.getBoundingClientRect().bottom)),need=Math.ceil(bot-o.getBoundingClientRect().top+parseFloat(getComputedStyle(o).paddingBottom));if(need>band.clientHeight+1)band.style.minHeight=need+'px'};const ro=new ResizeObserver(fit);ro.observe(o.querySelector('form'));fit();
  const close=()=>{ro.disconnect();band.style.minHeight='';o.remove();window.TMhold=false;TM.pause(false);chip.classList.remove('hid');cb.setAttribute('aria-expanded','false');document.removeEventListener('keydown',ek);closeCur=null;cb.focus({preventScroll:true})};closeCur=close;
  const ek=e=>{if(e.key=='Escape')close()};document.addEventListener('keydown',ek);o.querySelector('[data-x]').onclick=close;
  const fill=()=>f.querySelectorAll('.f.fx').forEach(x=>{const i=x.querySelector('input,textarea');x.classList.toggle('has',!!i.value)});
