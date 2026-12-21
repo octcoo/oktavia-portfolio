@@ -262,11 +262,11 @@ footer.fmin{padding:0}
     <a class="logo" href="#top" aria-label="oktavia, home">oktavia<i>.</i></a>
     <span class="nx-st" aria-label="Local time in Jakarta"><span class="dt"></span>Jakarta <span class="nx-sep">·</span> <span data-clock>--:--</span></span>
     <nav class="nl" aria-label="Main"><span class="ind" aria-hidden="true"></span><a href="#work"><b>01</b>Work</a><a href="#experience"><b>02</b>Experience</a><a href="#process"><b>03</b>Process</a><a href="#kind-words"><b>04</b>Testimonials</a></nav>
-    <a class="btn btn-p sm nx-cta" href="contact.html">Work with me <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn btn-p sm nx-cta" href="/contact">Work with me <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <a class="nx-tl" href="#contact">Let’s talk <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     <button class="mn" id="mn" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span><i></i><i></i></span></button>
   </div>
-  <nav class="sheet" id="sheet" hidden aria-label="Mobile"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#process">Process</a><a href="#kind-words">Testimonials</a><a class="btn btn-p" href="contact.html">Work with me</a></nav>
+  <nav class="sheet" id="sheet" hidden aria-label="Mobile"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#process">Process</a><a href="#kind-words">Testimonials</a><a class="btn btn-p" href="/contact">Work with me</a></nav>
 </header>
 
 <!-- ===== hero: intro timed from Oktavia's screen recording of the Dribbble shot =====
@@ -1097,7 +1097,7 @@ footer{padding:56px 0 40px}
 <section class="w rbw" id="contact" style="padding-bottom:24px">
   <div class="vB">
     <h2 class="rv-h2">Let’s build something <em>calm.</em></h2>
-    <a class="rbt" href="contact.html" aria-label="Work with me"><svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="rbp0" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs><text><textPath href="#rbp0">WORK WITH ME · LET’S TALK · WORK WITH ME · LET’S TALK ·</textPath></text></svg><span class="core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    <a class="rbt" href="/contact" aria-label="Work with me"><svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="rbp0" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs><text><textPath href="#rbp0">WORK WITH ME · LET’S TALK · WORK WITH ME · LET’S TALK ·</textPath></text></svg><span class="core"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     <p class="ln">Or find me on <a class="rbl" href="https://www.linkedin.com/in/oktaviaisnania/" target="_blank" rel="noopener">LinkedIn <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></p>
   </div>
 </section>
@@ -1217,7 +1217,7 @@ $('copy')?.addEventListener('click',async()=>{const s=$('copy').querySelector('s
 /* book dialog */
 const dlg=$('dlg'),spread=$('spread');let lastF=null,ht=0;
 const CH={web:['Product intro','Problem & solution','Objectives','Type','Color & logo','Wireframes','UI mockups','Prototype'],app:['Product intro','Problem & solution','Objectives & needs','Persona','Task flow','Type','Color & logo','Wireframes','UI mockups','Prototype']};
-function openBook(key,trig){const b=B.find(x=>x.key==key);if(!b)return;location.href='book.html?b='+key;return;lastF=trig;const ch=CH[b.t=='web'?'web':'app'];
+function openBook(key,trig){const b=B.find(x=>x.key==key);if(!b)return;location.href='/book?b='+key;return;lastF=trig;const ch=CH[b.t=='web'?'web':'app'];
  spread.style.setProperty('--c',b.c);spread.style.setProperty('--op',b.op);
  spread.innerHTML=`<div class="pgL"></div><div class="pgR"><small>Contents</small><h3 id="dlgT">${b.title}</h3><ol>${ch.map((c,i)=>`<li>${c}<span>${1+Math.round(i*b.pg/ch.length)}</span></li>`).join('')}</ol><a class="rd" href="${SWISS}" target="_blank" rel="noopener">Read the full book ↗</a></div><div class="flap"><div class="fF"><img src="img/${b.key}.webp" alt=""></div><div class="fB"><div><small>Oktavia Isnania · ${b.role}</small><b>${b.d}</b></div><dl><dt>Team</dt><dd>${b.co}</dd><dt>Platform</dt><dd>${b.org}</dd><dt>Year</dt><dd>${b.yr}</dd><dt>Pages</dt><dd>${b.pg}</dd></dl></div></div>`;
  clearTimeout(ht);dlg.hidden=false;dlg.classList.remove('open');document.body.style.overflow='hidden';requestAnimationFrame(()=>requestAnimationFrame(()=>dlg.classList.add('open')));dlg.querySelector('.x').focus()}
