@@ -251,7 +251,8 @@ window.SENT=(card,c)=>(L[SID]||L['01'])(card,c);
 .fxs:hover::before,.fxs:focus-visible::before{opacity:1;animation:fxSpin 2.6s linear infinite}
 .fxs:hover::after,.fxs:focus-visible::after{opacity:.55;animation:fxSpin 2.6s linear infinite}
 @keyframes fxSpin{to{--fxa:360deg}}
-.fxs.fx-on::before{opacity:1;animation:fxSpin 3.2s linear infinite}.fxs.fx-on::after{opacity:.35;animation:fxSpin 3.2s linear infinite}.fxs.fx-on:hover::before{animation-duration:1.8s}.fxs::after{display:none!important}
+.fxs.fx-on::before{opacity:1;animation:fxSpin 3.2s linear infinite}.fxs.fx-on::after{opacity:.35;animation:fxSpin 3.2s linear infinite}.fxs.fx-on:hover::before,.fxs.fx-on:hover::after{animation-play-state:paused}
+.fxs.fx-on:hover svg,.fxs.fx-on:hover .ic{transform:none!important}.fxs::after{display:none!important}
 @media (prefers-reduced-motion:reduce){.fxp::before{transition:none}.fxs::before,.fxs::after{animation:none!important}}
 </style>
 <script>

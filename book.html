@@ -1468,7 +1468,8 @@ addEventListener('keydown',e=>{if(e.key=='Escape'){const em=document.querySelect
 .end .fxs{--fx-r1:color-mix(in srgb,var(--bfg) 25%,var(--bc));--fx-r2:color-mix(in srgb,var(--bfg) 60%,var(--bc));--fx-r3:var(--bfg);--fx-r4:color-mix(in srgb,var(--bfg) 45%,var(--bc))}.btn.ghost.fxs{background:#fff}
 .fxs:hover::after,.fxs:focus-visible::after{opacity:.55;animation:fxSpin 2.6s linear infinite}
 @keyframes fxSpin{to{--fxa:360deg}}
-.fxs.fx-on::before{opacity:1;animation:fxSpin 3.2s linear infinite}.fxs.fx-on::after{opacity:.35;animation:fxSpin 3.2s linear infinite}.fxs.fx-on:hover::before{animation-duration:1.8s}.fxs::after{display:none!important}
+.fxs.fx-on::before{opacity:1;animation:fxSpin 3.2s linear infinite}.fxs.fx-on::after{opacity:.35;animation:fxSpin 3.2s linear infinite}.fxs.fx-on:hover::before,.fxs.fx-on:hover::after{animation-play-state:paused}
+.fxs.fx-on:hover svg,.fxs.fx-on:hover .ic{transform:none!important}.fxs::after{display:none!important}
 @media (prefers-reduced-motion:reduce){.fxp::before{transition:none}.fxs::before,.fxs::after{animation:none!important}}
 </style>
 <script>
