@@ -36,7 +36,7 @@ p{margin:0}a{color:inherit;text-decoration:none}button,input,textarea{font:inher
 .sum{width:min(560px,100%);border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line2),0 24px 40px -30px rgba(80,20,50,.35);overflow:hidden}
 .pv-l{display:flex;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);font-size:14px}.pv-l span{width:62px;flex:none;color:var(--t4)}
 .pv-b{padding:14px 18px;font-size:14px;color:var(--t2);line-height:1.6}
-.sum-a{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;border-top:1px solid var(--line);background:#FCFBFC}
+.sum-e{padding:12px 14px;border-top:1px solid var(--line)}.sum-e[hidden]{display:none}.sum-a{display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;border-top:1px solid var(--line);background:#FCFBFC}
 .cb{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border:0;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line2);font-size:14px;font-weight:500;cursor:pointer;transition:box-shadow .2s ease,background-color .2s ease}
 .cb:hover{box-shadow:0 0 0 1px var(--line2),0 6px 16px -8px rgba(0,0,0,.25)}.cb.pk{background:var(--a);color:#fff;box-shadow:0 8px 20px -10px rgba(219,39,119,.6)}.cb.pk:hover{background:var(--a-h)}
 .msg.card{align-items:flex-start}
@@ -131,7 +131,7 @@ p{margin:0}a{color:inherit;text-decoration:none}button,input,textarea{font:inher
 <main class="L1" id="chat" aria-live="polite">
   <div class="hd"><h1>Let’s work <span>together.</span></h1><p>I’ll ask a few quick questions, then write the email for you.</p></div>
   <div data-thread></div>
-  <div class="dock"><div class="chips" data-chips></div><form class="cp" data-composer><input data-in><button type="submit" data-send aria-label="Send"></button></form><p class="note" data-note>Answers stay in your browser and become an email you send yourself.</p></div>
+  <div class="dock"><div class="chips" data-chips></div><form class="cp" data-composer novalidate><input data-in><button type="submit" data-send aria-label="Send"></button></form><p class="note" data-note>Answers stay in your browser and become an email you send yourself.</p></div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -149,64 +149,135 @@ const ICON={send:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" st
  redo:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>'};
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-/* sense checks: catch "i don't know", keyboard mashing, sentences in the name field, etc. */
-const EVASIVE=/^(i\s*)?(do\s*n[o']?t|dont|dunno|idk|not\s*sure|no\s*idea|nothing|none|nope|no|n\/?a|-+|\?+|\.+|hmm+|uh+|um+|lol|haha+|test(ing)?|asdf\w*|qwer\w*|whatever|skip|nah|k|ok)\b[\s\S]{0,12}$/i;
-const mash=v=>{const t=v.toLowerCase().replace(/[^a-z]/g,'');if(t.length<4)return false;if(/(.)\1{3,}/.test(t))return true;if(/[bcdfghjklmnpqrstvwxz]{6,}/.test(t))return true;const vow=(t.match(/[aeiouy]/g)||[]).length;return t.length>=7&&vow/t.length<.18};
-const vague=v=>EVASIVE.test(v.trim())||mash(v);
+/* ===== reading the answers: plain rules, nothing leaves the browser until Send ===== */
+const CV='https://drive.google.com/uc?export=download&id=1Qz7YX8ULTGSPihiiVDfmoHWq4MJyLhY4';
+const flat=v=>v.replace(/[’‘`]/g,"'").replace(/\s+/g,' ').trim();
+const words=v=>flat(v).split(' ').filter(Boolean);
+const foreign=v=>(v.match(/\p{L}/gu)||[]).filter(c=>!/\p{Script=Latin}/u.test(c)).length;
+const EVASIVE=/^((i\s*)?(do\s*n[o']?t|dont|dunno|idk|not\s*sure|no\s*idea)\b.{0,25}|nothing|none|nope|no|n\/?a|-+|\?+|\.+|hmm+|uh+|um+|lol|(ha)+h?|(wk)+w?|test(ing|er)?( test(ing)?)*|asdf\w*|qwer\w*|whatever|skip|nah|k|ok(ay)?|tidak( tahu)?|nggak( tau)?|ga(k)?( tau)?|entah)[\s.!?,]*$/i;
+const NOPE=/\b(skip|rather not|prefer not|don't want|dont want|no thanks|not telling|none of your|(ga|gak|nggak|tidak) mau|rahasia|secret|private)\b/i;
+const HELLO=/^(hi|hey|hello|halo|hai|hallo|yo|good (morning|afternoon|evening)|selamat (pagi|siang|sore|malam)|assalamu'?alaikum)( (there|oktavia|kak|mbak))?[\s.!,👋]*$/iu;
+const RUDE=/\b(fuck\w*|motherf\w*|shit(ty)?|bullshit|bitch\w*|cunts?|assholes?|dickhead|sluts?|whores?|nigg(er|a)s?|fag(got)?s?|stupid idiot|(send )?nudes?|bangsat|kontol|memek|ngentot|jancok|goblok|tolol|bajingan)\b|\banjing (lu|lo|kau|kamu)\b/i;
+const mashed=(w,run)=>{const t=w.toLowerCase().replace(/[^a-z]/g,'');if(t.length<4)return false;if(/(.)\1{3,}/.test(t)||new RegExp(`[bcdfghjklmnpqrstvwxz]{${run},}`).test(t))return true;return t.length>=7&&(t.match(/[aeiouy]/g)||[]).length/t.length<.13};
+const mash=(v,run=7)=>{const w=words(v).filter(x=>!/[@/.]\w/.test(x));return w.length>0&&w.filter(x=>mashed(x,run)).length>w.length/2};
+const vague=v=>EVASIVE.test(flat(v))||mash(v);
 const pick=(arr,n)=>arr[Math.min(n,arr.length-1)];
+const firstOf=n=>{const f=n.split(' ')[0];return f.length<2&&!foreign(f)||/^(mr|mrs|ms|miss|dr|prof|pak|bu|ibu|bapak)\.?$/i.test(f)?n:f};
 const cap=w=>w.charAt(0).toUpperCase()+w.slice(1);
+/* questions a visitor may ask back. mail:1 = answered by email, so the question travels with the note */
+const isQ=(v,min=2)=>{const t=flat(v);return /\?/.test(t)||words(t).length>=min&&/^(how|what|what's|why|who|when|where|which|can|could|do|does|did|are|is|will|would|should|may|berapa|apa|apakah|kenapa|mengapa|siapa|kapan|di ?mana|gimana|bagaimana|bisa|bisakah|boleh|bolehkah|emang)\b/i.test(t)};
+const WHY={topic:'It helps me read your note with the right hat on.',name:'So I know who I’m writing back to. A nickname is fine too.',email:'Only so I can reply to you. No newsletters, I promise.',co:'It gives me some context, but you can skip it.',msg:'So I can send you a useful answer the first time.'};
+const MEAN={topic:'I just need to know if it’s about a job, a project, or something else.',name:'I just need something to call you.',email:'I need an address I can send my reply to.',co:'If you’re writing for a company or a team, tell me its name. If not, skip it.',msg:'Just write what you’d put in an email to me.'};
+const FAQ=[
+ [/\b(what do you mean|what does that mean|what is this|i don't (get|understand)|maksud(nya)?|gimana maksud)\b/i,k=>MEAN[k]],
+ [/^(but )?(why|kenapa|mengapa|buat apa|untuk apa|what for)\b|\bwhy do you (need|want|ask)|\bspam\b/i,k=>WHY[k]],
+ [/\b(rates?|price|pricing|charge|cost|fees?|salary|budget|how much|expensive|berapa (harga|biaya|tarif|gaji|rate)|harga|tarif|biaya|gaji)\b/i,'I’d rather talk about rates by email, once I know what you need. I’ve added your question to the note.',1],
+ [/\b(availab\w*|open to work|open for|looking for (a )?(job|work)|taking (on )?(new )?(projects|clients|work)|start (date|working)|notice period|freelance|full[\s-]?time|part[\s-]?time|remote(ly)?|relocat\w*|kapan bisa|bisa mulai|lagi cari kerja|terima (project|proyek|freelance))\b/i,'Let’s talk about availability by email. I’ve added your question to the note.',1],
+ [/\b(cv|resume|résumé)\b/i,'Of course, here’s my CV.',0,[['Download CV',CV]]],
+ [/\b(portfolio|your work|case stud(y|ies)|karya)\b/i,'My case studies are on the shelf on the home page.',0,[['Open the shelf','/#work']]],
+ [/\b(whats ?app|wa|phone|telegram|number|nomor|call you|linked ?in|instagram)\b/i,'Email works best for me, and you can also find me on LinkedIn.',0,[['LinkedIn',LI]]],
+ [/\b(bot|robot|ai|a real person|human|chat ?gpt|orang asli)\b/i,'This chat is a small script I set up, but your note comes to me and I’m the one who replies.'],
+ [/\b(where are you|where do you live|based|location|located|di ?mana|time ?zone)\b/i,'I’m in Jakarta, Indonesia (GMT+7).'],
+ [/\b(who are you|what do you do|siapa (kamu|anda|ini)|kamu siapa)\b/i,'I’m Oktavia, a product designer in Jakarta.',0,[['See my work','/#work']]],
+ [/\b(when|how (long|soon|fast)|kapan|berapa lama)\b.*\b(reply|respond|answer|hear|bal[ae]s|dibalas|jawab)/i,'I read every note myself and reply by email as soon as I can.'],
+ [/\b(how are you|apa kabar)\b/i,'I’m doing well, thank you for asking 🙂']
+];
+const faq=(v,k)=>{const t=flat(v),f=FAQ.find(x=>x[0].test(t));if(!f)return null;return{say:typeof f[1]=='function'?f[1](k):f[1],mail:!!f[2],links:f[3]}};
+/* pull the answer out of a sentence */
+const PRAISE=/\b(love|like|nice|beautiful|great|amazing|awesome|cool|inspir\w*|impress\w*|enjoy\w*|keren|bagus|suka|cantik)\b/i,NEED=/\b(need|help|looking for|hir\w*|build|redesign|want|butuh|cari|perlu|bikin|buat)\b/i;
+const topicOf=v=>/\b(hir(e|ing)|jobs?|role|position|full[\s-]?time|vacanc\w*|recruit\w*|career|interview|lowongan|kerja|loker|rekrut\w*)\b/i.test(v)?'Full-time role':PRAISE.test(v)&&!NEED.test(v)?'Just saying hi':/\b(projects?|freelance\w*|contract|redesign|build|apps?|website|dashboard|design system|landing page|proyek|aplikasi)\b/i.test(v)?'A project':HELLO.test(flat(v))||/\bsay(ing)? (hi|hello)\b/i.test(v)?'Just saying hi':'';
+const nameOf=v=>{let t=flat(v).replace(/^(hi|hey|hello|halo|hai|oh|sure|ok(ay)?|yes|well)[\s,!.]+(?=\S)/i,'');
+ const m=t.match(/(?:\bmy name(?:'s| is)|\bi am|\bi'm|\bim|\bit's|\bthis is|\b(?:you can |just |please )?call me|\bnama(?:ku| saya| aku)?(?: adalah)?|\bpanggil(?: saja| aja| saya| aku)*|\bname ?:|^saya|^aku)\s+(.+)$/i);if(m)t=m[1];
+ return t.split(/[,;!?()]|(?<!\b(?:mr|mrs|ms|dr|prof))\.\s|\s(?:from|at|with|and|but|dari|di|dan)(?=\s|$)/i)[0].replace(/\s+(here|thanks|please|ya|kak)$/i,'').replace(/[.\s"']+$/,'').trim()};
+const NOTNAME=/\b(not|don't|why|what|how|who|the|looking|interested|hiring|student|recruiter|designer|you|your|need|want|name|nama|tidak|mau|recruiting|just|sorry)\b/i;
+const mailOf=v=>{const t=flat(v);let m=t.match(/[^\s@<>()[\],;:"']+@[^\s@<>()[\],;:"']+\.[^\s@<>()[\],;:"']{2,}/);if(m)return m[0].replace(/[.!?]+$/,'');
+ m=t.match(/([\w.+-]+)\s*(?:\(at\)|\[at\]|\sat\s)\s*([\w-]+)\s*(?:\(dot\)|\[dot\]|\sdot\s|\.)\s*([a-z]{2,})/i);return m?`${m[1]}@${m[2]}.${m[3]}`:''};
+const near=(a,b)=>{if(Math.abs(a.length-b.length)>1||a==b)return false;let i=0;while(a[i]===b[i])i++;const x=a.slice(i),y=b.slice(i);return x.slice(1)==y.slice(1)||x.slice(1)==y||x==y.slice(1)||x[0]==y[1]&&x[1]==y[0]&&x.slice(2)==y.slice(2)};
+const DOM=['gmail.com','yahoo.com','hotmail.com','outlook.com','icloud.com','yahoo.co.id'],FINE=['mail.com','ymail.com','email.com','hotmail.co','yahoo.co'];
+const typo=e=>{const[u,h]=e.split('@'),d=h.toLowerCase();if(DOM.includes(d)||FINE.includes(d))return'';const x=DOM.find(k=>near(d,k))||(/\.(con|cmo|vom|comm|ocm)$/.test(d)?d.replace(/\.\w+$/,'.com'):'');return x?`${u}@${x}`:''};
+const coOf=v=>{const t=flat(v);if(vague(t)||NOPE.test(t)||/\b(freelancer|myself|just me|on my own|unemployed|between jobs|no company|don't have|sendiri|belum kerja)\b/i.test(t))return'';if(/\b(student|undergrad\w*|mahasiswa|mahasiswi)\b/i.test(t)&&!/\b(at|di|from|dari)\s/i.test(t))return'Student';
+ return t.replace(/^(?:(?:i'm|i am|im|we're|we are|i|we|saya|aku|kami)\s+)?(?:currently\s+)?(?:(?:work(?:ing)?|kerja|bekerja)\s+)?(?:with|at|for|from|di|dari|in)\s+|^(?:we're|we are|kami)\s+/i,'').replace(/[.!]+$/,'').trim()};
 const STEPS=[
- {k:'topic',q:()=>'Hi, I’m Oktavia 👋 Thanks for stopping by. What’s this about?',chips:['Full-time role','A project','Just saying hi'],ph:'Pick one, or type your own…',
+ {k:'topic',lab:'Topic',q:()=>'Hi, I’m Oktavia 👋 Thanks for stopping by. What’s this about?',re:'So, what’s this about?',chips:['Full-time role','A project','Just saying hi'],ph:'Pick one, or type your own…',
   val:(v,n)=>vague(v)?pick(['No worries! Is it closer to one of these?','Totally fine. Just pick whichever feels closest 🙂'],n):'',
-  norm:v=>/hir|job|role|position|full[\s-]?time|vacanc|recruit|career|lowongan|kerja/i.test(v)?'Full-time role':/project|freelance|contract|redesign|build|app|website|dashboard|design system|proyek/i.test(v)?'A project':/^(hi|hey|hello|halo|hai|yo)\b/i.test(v)?'Just saying hi':v},
- {k:'name',q:()=>'Lovely. What’s your name?',ph:'Your name',ac:'name',
-  val:(v,n)=>{const t=v.trim();if(!t||vague(t)||/[@\d]/.test(t)||t.length<2||t.split(/\s+/).length>4||/[?!]/.test(t))return pick(['Hmm, I didn’t catch that. What should I call you? A first name is enough.','Just your first name is perfect, so I know who I’m writing back to 🙂','I need a name to reply to. Anything you’d like me to call you works.'],n);return''},
-  norm:v=>v.trim().split(/\s+/).map(cap).join(' ')},
- {k:'email',q:d=>`Nice to meet you, ${d.name.split(' ')[0]}. Where can I reply?`,ph:'you@email.com',type:'email',ac:'email',
-  val:(v,n)=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())?'':vague(v)?pick(['I’ll need an email to send my reply. Something like name@company.com.','No email, no reply, sadly 😅 Could you share one?'],n):pick(['Hmm, that email looks incomplete. Could you check it?','Still not quite an email. It should look like name@company.com.'],n),
-  norm:v=>v.trim()},
- {k:'co',q:()=>'Which company or team are you with?',chips:['Skip this'],ph:'Company or team (optional)',ac:'organization',opt:1,norm:v=>vague(v)?'':v.trim()},
- {k:'msg',q:d=>d.topic=='Just saying hi'?'Go ahead, what’s on your mind?':'Tell me a bit about what you’re working on.',ph:'A few lines about the product, the team and what you need…',area:1,
-  val:(v,n)=>{const t=v.trim();if(vague(t)||t.length<10||t.split(/\s+/).length<3)return pick(['Could you add a sentence or two? Even “we’re building X and need help with Y” is perfect.','A little more detail helps me reply well: what’s the product, and what do you need?','Short is fine! Just tell me what the note is about in one sentence.'],n);return''}}
+  norm:v=>topicOf(v)||(words(v).length>6||foreign(v)>12?'Something else':flat(v))},
+ {k:'name',lab:'Name',q:()=>'Lovely. What’s your name?',re:'What’s your name?',ph:'Your name',ac:'name',max:80,
+  val:(v,n)=>{const t=nameOf(v);if(HELLO.test(flat(v)))return'Hi again! And what should I call you?';if(n>2&&t&&!/@/.test(t))return'';
+   if(!t||EVASIVE.test(t)||mash(t,8)||/[@\d/]/.test(t)||t.length<2&&!foreign(t)||words(t).length>6||NOPE.test(t)||NOTNAME.test(t)||/^an? /.test(t))return pick(['Hmm, I didn’t catch that. What should I call you? A first name is enough.','Just your first name is perfect, so I know who I’m writing back to 🙂','I need a name to reply to. Anything you’d like me to call you works.'],n);return''},
+  norm:v=>words(nameOf(v)||v).map(cap).join(' ').slice(0,80)},
+ {k:'email',lab:'Email',q:d=>`Nice to meet you, ${firstOf(d.name)}. Where can I reply?`,re:'Which email can I reply to?',ph:'you@email.com',type:'email',ac:'email',max:200,
+  val:(v,n)=>{const t=flat(v);if(mailOf(t))return'';if(/^[+\d][\d\s().-]{6,}$/.test(t)||/\b(phone|whats ?app|number|nomor)\b/i.test(t))return'Email works best for me, so I can send you a proper reply. Could you share one?';
+   return vague(t)||NOPE.test(t)?pick(['I’ll need an email to send my reply. Something like name@company.com.','No email, no reply, sadly 😅 If you’d rather not share it here, you can message me on LinkedIn.'],n):pick(['Hmm, that email looks incomplete. Could you check it?','Still not quite an email. It should look like name@company.com.'],n)},
+  norm:v=>mailOf(v)},
+ {k:'co',lab:'Company',q:()=>'Which company or team are you with?',re:'Which company or team are you with?',chips:['Skip this'],ph:'Company or team (optional)',ac:'organization',opt:1,max:200,
+  val:(v,n)=>n<1&&coOf(v).length>70?'Just the name of the company or team is enough, or skip this one.':'',norm:v=>coOf(v).slice(0,120)},
+ {k:'msg',lab:'Message',q:d=>d.lead?`You mentioned “${d.lead.length>90?d.lead.slice(0,88).trim()+'…':d.lead}”. Anything you’d like to add?`:d.topic=='Just saying hi'?'Go ahead, what’s on your mind?':'Tell me a bit about what you’re working on.',re:'What would you like to tell me?',ph:'A few lines about the product, the team and what you need…',area:1,max:4000,
+  chips:d=>d.lead?['That’s everything']:[],
+  val:(v,n,d)=>{const t=flat(v);if(n>1&&t.length>1&&!mash(t))return'';if(foreign(t)>5||d.lead&&!vague(t))return'';if(vague(t)||(d.topic=='Just saying hi'?t.length<8||words(t).length<2:t.length<10||words(t).length<3))return pick(d.topic=='Just saying hi'?['Even one short sentence is lovely. What would you like to say?']:['Could you add a sentence or two? Even “we’re building X and need help with Y” is perfect.','A little more detail helps me reply well: what’s the product, and what do you need?'],n);return''}}
 ];
 function chat(root,o={}){
  const th=root.querySelector('[data-thread]'),form=root.querySelector('[data-composer]'),chipsEl=root.querySelector('[data-chips]'),pv=root.querySelector('[data-preview]'),qEl=root.querySelector('[data-q]'),hist=root.querySelector('[data-hist]'),stepEl=root.querySelector('[data-step]');
- let inp=form.querySelector('[data-in]');const btn=form.querySelector('[data-send]');let i=0,busy=false;const d={},tries={};
+ let inp=form.querySelector('[data-in]');const btn=form.querySelector('[data-send]');let i=0,busy=false,edit=false,fix=null;const d={},tries={};
  const scroll=(now)=>{const s=o.scroller?root.querySelector(o.scroller):th;if(!s)return;if(s.scrollHeight<=s.clientHeight+2){const r=s.lastElementChild?.getBoundingClientRect();if(r&&r.bottom>innerHeight-120)scrollBy({top:r.bottom-innerHeight+140,behavior:'smooth'});return}s.scrollTo({top:s.scrollHeight,behavior:now||RM()?'auto':'smooth'})};
  const add=(role,html)=>{const m=document.createElement('div');m.className='msg '+role;m.innerHTML=`${role=='oi'&&o.avatar!==false?'<span class="av" aria-hidden="true">OI</span>':''}<div class="bub">${html}</div>`;th.append(m);scroll();return m.querySelector('.bub')};
  const typing=()=>{const b=add('oi','<span class="dots" aria-label="Oktavia is typing"><i></i><i></i><i></i></span>');return b};
  const stream=(el,text)=>new Promise(res=>{if(RM()){el.textContent=text;res();return}el.textContent='';let k=0;const t=setInterval(()=>{k+=2;el.textContent=text.slice(0,k);scroll(true);if(k>=text.length){clearInterval(t);res()}},16)});
  const setUI=s=>{const area=!!s.area;if(area!==(inp.tagName=='TEXTAREA')){const n=document.createElement(area?'textarea':'input');n.setAttribute('data-in','');n.className=inp.className;n.rows=area?3:undefined;inp.replaceWith(n);inp=n;wireIn()}
-  inp.placeholder=s.ph;inp.type&&!area&&(inp.type=s.type||'text');s.ac?inp.setAttribute('autocomplete',s.ac):inp.removeAttribute('autocomplete');inp.setAttribute('aria-label',s.ph);inp.value='';
-  if(chipsEl)chipsEl.innerHTML=(s.chips||[]).map(c=>`<button type="button" class="chip">${c}</button>`).join('');
+  inp.placeholder=s.ph;inp.type&&!area&&(inp.type=s.type||'text');s.ac?inp.setAttribute('autocomplete',s.ac):inp.removeAttribute('autocomplete');inp.setAttribute('aria-label',s.ph);inp.maxLength=s.max||300;inp.value='';
+  if(chipsEl)chipsEl.innerHTML=(fix?[`Yes, ${fix.yes}`,'No, keep mine']:typeof s.chips=='function'?s.chips(d):s.chips||[]).map(c=>`<button type="button" class="chip">${esc(c)}</button>`).join('');
   if(stepEl)stepEl.textContent=`${i+1} / ${STEPS.length}`;form.classList.remove('off');inp.disabled=false;btn.disabled=false;setTimeout(()=>inp.focus({preventScroll:true}),30)};
- const ask=async(text)=>{busy=true;form.classList.add('off');inp.disabled=true;btn.disabled=true;if(chipsEl)chipsEl.innerHTML='';
+ const ask=async(text,links)=>{busy=true;form.classList.add('off');inp.disabled=true;btn.disabled=true;if(chipsEl)chipsEl.innerHTML='';
   if(qEl){qEl.classList.add('swap');await new Promise(r=>setTimeout(r,RM()?0:220));qEl.classList.remove('swap');await stream(qEl,text);busy=false;return}
-  const b=typing();await new Promise(r=>setTimeout(r,RM()?0:650));b.innerHTML='';await stream(b,text);scroll();busy=false};
+  const b=typing();await new Promise(r=>setTimeout(r,RM()?0:650));b.innerHTML='';await stream(b,text);if(links)b.insertAdjacentHTML('beforeend',`<div class="alt">${links.map(([t,u])=>`<a class="cb" href="${u}" target="_blank" rel="noopener">${t}</a>`).join('')}</div>`);scroll();busy=false};
  const preview=()=>{if(!pv)return;const sub=subject(),body=bodyTxt();pv.innerHTML=`<div class="pv-l"><span>To</span>Oktavia Isnania</div><div class="pv-l"><span>Subject</span>${esc(sub||'…')}</div><div class="pv-b">${esc(body||'Hi Oktavia,\n\n…').replace(/\n/g,'<br>')}</div>`};
+ /* questions I answer by email travel with the note */
+ const full=()=>[d.msg,d.asked&&`${d.asked.length>1?'My questions':'My question'}: ${d.asked.join(' ')}`].filter(Boolean).join('\n\n').slice(0,4000);
  const subject=()=>d.topic?`${d.topic}${d.name?' · '+d.name:''}${d.co?' ('+d.co+')':''}`:'';
- const bodyTxt=()=>`Hi Oktavia,\n\n${d.msg||'…'}\n\n${d.name||''}${d.co?'\n'+d.co:''}${d.email?'\n'+d.email:''}`;
- const next=async()=>{const s=STEPS[i];await ask(s.q(d));setUI(s)};
- const sendNote=async b=>{const card=b.closest('.sum');if(card.classList.contains('sending'))return;card.classList.add('sending');card.classList.remove('err');b.disabled=true;b.querySelector('span').textContent='Sending…';card.querySelectorAll('[data-restart]').forEach(x=>x.disabled=true);
-  let ok=false;if(!W3F_KEY){if(!document.querySelector('.preview-tag'))document.body.insertAdjacentHTML('beforeend','<div class="preview-tag">Design preview · nothing was sent</div>');await new Promise(r=>setTimeout(r,RM()?0:900));ok=true}else try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3F_KEY,subject:subject(),from_name:d.name,name:d.name,email:d.email,company:d.co||'-',topic:d.topic,message:d.msg})});const j=await r.json().catch(()=>({}));ok=r.ok&&j.success!==false;if(ok)keep(d)}catch(_){ok=false}
-  card.classList.remove('sending');card.querySelectorAll('[data-restart]').forEach(x=>x.disabled=false);
+ const bodyTxt=()=>`Hi Oktavia,\n\n${full()||'…'}\n\n${d.name||''}${d.co?'\n'+d.co:''}${d.email?'\n'+d.email:''}`;
+ const next=async()=>{if(STEPS[i].k=='email'&&d.email)i++;const s=STEPS[i];await ask(s.q(d));setUI(s)};
+ const again=async(say,links)=>{await ask(say,links);setUI(STEPS[i])};
+ const sendNote=async b=>{const card=b.closest('.sum');if(card.classList.contains('sending'))return;card.classList.add('sending');card.classList.remove('err');b.disabled=true;b.querySelector('span').textContent='Sending…';card.querySelector('.sum-e')?.setAttribute('hidden','');card.querySelectorAll('[data-restart],[data-edit]').forEach(x=>x.disabled=true);
+  let ok=false;if(!W3F_KEY){if(!document.querySelector('.preview-tag'))document.body.insertAdjacentHTML('beforeend','<div class="preview-tag">Design preview · nothing was sent</div>');await new Promise(r=>setTimeout(r,RM()?0:900));ok=true}else try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3F_KEY,subject:subject(),from_name:d.name,name:d.name,email:d.email,company:d.co||'-',topic:d.topic,message:full()})});const j=await r.json().catch(()=>({}));ok=r.ok&&j.success!==false;if(ok)keep({...d,msg:full()})}catch(_){ok=false}
+  card.classList.remove('sending');card.querySelectorAll('[data-restart],[data-edit]').forEach(x=>x.disabled=false);
   if(ok){sent(card)}else{b.disabled=false;b.querySelector('span').textContent='Try again';card.classList.add('err');await ask(`Hmm, that didn’t go through. Try again, or write to me directly at ${EM}.`);const m=th.lastElementChild;if(m){m.querySelector('.bub').insertAdjacentHTML('beforeend',`<div class="alt"><a class="cb" href="mailto:${EM}?subject=${encodeURIComponent(subject())}&body=${encodeURIComponent(bodyTxt())}">${ICON.mail} Open email app</a><button type="button" class="cb" data-copy>${ICON.copy} Copy my email</button></div>`);scroll()}}};
- const sent=async card=>window.SENT(card,{d,ask,th,root,scroll,first:d.name.split(' ')[0],time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),subject:subject(),body:bodyTxt()});
+ const sent=async card=>window.SENT(card,{d,ask,th,root,scroll,first:firstOf(d.name),time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),subject:subject(),body:bodyTxt()});
  o.api={d,sent,ask,fin:()=>finish()};
  const finish=async()=>{root.classList.add('fin');form.classList.add('off');inp.disabled=true;btn.disabled=true;if(chipsEl)chipsEl.innerHTML='';if(stepEl)stepEl.textContent='Done';
-  await ask(`Thank you, ${d.name.split(' ')[0]}! Here’s your note. Send it, or start over if you’d like to change something.`);
-  const card=`<div class="sum"><div class="pv-l"><span>To</span>${EM}</div><div class="pv-l"><span>Subject</span>${esc(subject())}</div><div class="pv-b">${esc(bodyTxt()).replace(/\n/g,'<br>')}</div><div class="sum-a"><button type="button" class="cb pk" data-w3f>${ICON.mail}<span>Send</span></button><button type="button" class="cb" data-restart>${ICON.redo} Start over</button></div></div>`;
+  await ask(`Thank you, ${firstOf(d.name)}! ${edit?'I’ve updated your note. Ready to send?':'Here’s your note. Send it, or change anything you like first.'}`);edit=false;
+  const card=`<div class="sum"><div class="pv-l"><span>To</span>${EM}</div><div class="pv-l"><span>Subject</span>${esc(subject())}</div><div class="pv-b">${esc(bodyTxt()).replace(/\n/g,'<br>')}</div><div class="sum-a"><button type="button" class="cb pk" data-w3f>${ICON.mail}<span>Send</span></button><button type="button" class="cb" data-edit aria-expanded="false">Change something</button><button type="button" class="cb" data-restart>${ICON.redo} Start over</button></div><div class="chips sum-e" hidden>${STEPS.map((x,n)=>`<button type="button" class="chip" data-fix="${n}">${x.lab}</button>`).join('')}</div></div>`;
   if(qEl){qEl.insertAdjacentHTML('afterend','');root.querySelector('[data-final]').innerHTML=card;root.classList.add('fin')}else{const m=document.createElement('div');m.className='msg oi card';m.innerHTML=`${o.avatar!==false?'<span class="av" aria-hidden="true">OI</span>':''}${card}`;th.append(m);scroll()}};
- const answer=async v=>{if(busy)return;const s=STEPS[i];v=v.trim();if(s.opt&&(v==''||v=='Skip this'))v='';
-  const bad=s.val&&s.val(v,tries[i]=(tries[i]||0)+0);if(bad)tries[i]++;if(v||s.opt){(hist||th)&&(hist?hist.insertAdjacentHTML('beforeend',`<li><span>${esc(s.q(d).replace(/ 👋.*/,'').slice(0,46))}</span><b>${esc(v||'Skipped')}</b></li>`):add('me',esc(v||'Skip')))}
-  if(bad){await ask(bad);setUI(s);return}
-  if(s.norm)v=s.norm(v);d[s.k]=v;preview();i++;if(i<STEPS.length)next();else finish()};
+ const done=()=>{fix=null;preview();if(edit){finish();return}i++;if(i<STEPS.length)next();else finish()};
+ const answer=async v=>{if(busy||root.classList.contains('fin'))return;const s=STEPS[i],t=flat(v);v=v.trim();if(s.opt&&v=='Skip this')v='';
+  add('me',esc(v||'Skip'));
+  if(v&&RUDE.test(t))return again(`Let’s keep it friendly 🙂 ${s.re}`);
+  /* was that a typo in the email? */
+  if(fix){const f=fix;if(/^(yes|yep|yeah|yup|correct|right|ya|iya|betul|benar)\b/i.test(t)){d.email=f.yes;return done()}if(/^(no|nope|keep|tidak|bukan|nggak|ga)\b/i.test(t)&&!mailOf(t)){d.email=f.no;return done()}fix=null}
+  if(/^((go |one step )?back|undo|previous|kembali|oops|wait,? (go )?back)[\s.!]*$/i.test(t)){if(edit)return finish();if(!i)return again('This is the first question, so there’s nothing to go back to. '+s.re);i--;delete d[STEPS[i].k];if(STEPS[i].k=='name')delete d.email;if(!i)delete d.lead;return again('Sure, let’s go back. '+STEPS[i].re)}
+  /* a question back: answer it, then return to where we were. In the message itself, questions are welcome */
+  if(v&&!(s.k=='email'&&mailOf(t))&&!(s.opt&&/\bskip\b/i.test(t))){const f=faq(t,s.k),q=/[\p{L}]{2}/u.test(t)&&isQ(t,s.k=='name'||s.k=='co'?4:2);
+   if(s.k=='msg'){if(f&&f.say==MEAN.msg&&words(t).length<7)return again(f.say)}
+   else if(q&&(f||s.k!='topic'||!topicOf(t))||f&&s.k=='topic'&&f.mail&&words(t).length<4&&!topicOf(t)){
+    if(!f||f.mail)(d.asked=d.asked||[]).includes(v)||d.asked.push(v.slice(0,300));
+    const say=f?f.say:'Good question! I’ll answer that by email, so I’ve added it to your note.',tp=s.k=='topic'&&f&&f.mail&&topicOf(t);
+    if(tp){d.topic=tp;preview();if(edit)return done();i++;return again(`${say} ${STEPS[i].re}`,f.links)}
+    return again(`${say} ${s.re}`,f&&f.links)}}
+  /* the email came early: keep it and skip that question later */
+  if(s.k=='name'&&!edit&&mailOf(t)&&!typo(mailOf(t))&&words(t).length<4){d.email=mailOf(t);return again(`Thanks, I’ll reply to ${d.email}. ${s.re}`)}
+  const bad=v&&s.val?s.val(v,tries[i]||0,d):'';
+  if(bad){tries[i]=(tries[i]||0)+1;return again(bad,/LinkedIn/.test(bad)?[['LinkedIn',LI]]:null)}
+  if(s.k=='email'){const e=mailOf(t),y=typo(e);if(y){fix={yes:y,no:e};return again(`Did you mean ${y}?`)}}
+  if(s.k=='msg'){if(d.lead)v=v=='That’s everything'||/^(no|nope|that's (all|it|everything)|nothing( else)?|tidak|nggak|itu saja|sudah)[\s.!]*$/i.test(t)?d.lead:d.lead+'\n\n'+v;delete d.lead}
+  /* a long first answer is already part of the message: keep it, don't ask for it twice */
+  if(s.k=='topic'&&!edit&&(words(v).length>4||foreign(v)>12))d.lead=v;
+  d[s.k]=s.norm?s.norm(v):v;done()};
  const wireIn=()=>{inp.addEventListener('keydown',e=>{if(e.key=='Enter'&&!(inp.tagName=='TEXTAREA'&&e.shiftKey)){e.preventDefault();form.requestSubmit()}});inp.addEventListener('input',()=>{if(inp.tagName=='TEXTAREA'){inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,180)+'px'}})};
  wireIn();
  form.addEventListener('submit',e=>{e.preventDefault();if(!inp.value.trim()&&!STEPS[i]?.opt)return inp.focus();answer(inp.value)});
  chipsEl&&chipsEl.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)answer(c.textContent)});
- root.addEventListener('click',async e=>{const w=e.target.closest('[data-w3f]');if(w){sendNote(w);return}if(e.target.closest('[data-copy]')){try{await navigator.clipboard.writeText(EM);toast('Email address copied')}catch(_){toast(EM)}}if(e.target.closest('[data-restart]')){root.querySelectorAll('.sx-over').forEach(x=>x.remove());root.classList.remove('sx-blur');th.innerHTML='';if(hist)hist.innerHTML='';const f=root.querySelector('[data-final]');if(f)f.innerHTML='';root.classList.remove('fin');for(const k in d)delete d[k];for(const k in tries)delete tries[k];i=0;preview();next()}});
- preview();if(!o.manual)setTimeout(next,o.delay??500)}
+ root.addEventListener('click',async e=>{const ed=e.target.closest('[data-edit]'),fx=e.target.closest('[data-fix]');if(ed){const x=ed.closest('.sum').querySelector('.sum-e');x.hidden=!x.hidden;ed.setAttribute('aria-expanded',!x.hidden);scroll();return}
+  if(fx){if(busy)return;i=+fx.dataset.fix;edit=true;delete tries[i];fx.closest('.msg').remove();root.classList.remove('fin');const s=STEPS[i];await ask(`Sure. ${s.re}`);setUI(s);inp.value=d[s.k]||'';inp.dispatchEvent(new Event('input'));return}
+  const w=e.target.closest('[data-w3f]');if(w){sendNote(w);return}if(e.target.closest('[data-copy]')){try{await navigator.clipboard.writeText(EM);toast('Email address copied')}catch(_){toast(EM)}}if(e.target.closest('[data-restart]')){root.querySelectorAll('.sx-over').forEach(x=>x.remove());root.classList.remove('sx-blur');th.innerHTML='';if(hist)hist.innerHTML='';const f=root.querySelector('[data-final]');if(f)f.innerHTML='';root.classList.remove('fin');for(const k in d)delete d[k];for(const k in tries)delete tries[k];edit=false;fix=null;i=0;preview();next()}});
+ preview();if(!o.manual){busy=inp.disabled=btn.disabled=true;setTimeout(next,o.delay??500)}}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800)}
 
 
