@@ -138,6 +138,9 @@ p{margin:0}a{color:inherit;text-decoration:none}button,input,textarea{font:inher
 /* chat engine: Oktavia asks, the visitor answers; ends in a ready-to-send email */
 /* Web3Forms: paste your access key here (web3forms.com → Create access key). Empty = the old mailto flow. */
 const W3F_KEY='46558087-6ef4-4633-b0d4-95f13ae07cd1';
+/* Same values as in index.html. Keeps a copy of each sent note for /admin#email (see supabase-messages.sql). */
+const SB_URL='https://dyaulfjrftcmpuergozi.supabase.co',SB_KEY='sb_publishable_eOnWsShkTCGncEvpY41ljg_MvCGiA38';
+const keep=d=>fetch(SB_URL+'/rest/v1/contact_messages',{method:'POST',keepalive:true,headers:{apikey:SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({topic:d.topic.slice(0,120),name:d.name.slice(0,80),email:d.email.slice(0,200),company:d.co?d.co.slice(0,120):null,message:d.msg.slice(0,4000)})}).catch(()=>{});
 const EM='hello.oktaviaisnania@gmail.com',LI='https://www.linkedin.com/in/oktaviaisnania/',BE='https://www.behance.net/oktaviaisnania';
 const ICON={send:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
  mail:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
@@ -185,7 +188,7 @@ function chat(root,o={}){
  const bodyTxt=()=>`Hi Oktavia,\n\n${d.msg||'…'}\n\n${d.name||''}${d.co?'\n'+d.co:''}${d.email?'\n'+d.email:''}`;
  const next=async()=>{const s=STEPS[i];await ask(s.q(d));setUI(s)};
  const sendNote=async b=>{const card=b.closest('.sum');if(card.classList.contains('sending'))return;card.classList.add('sending');card.classList.remove('err');b.disabled=true;b.querySelector('span').textContent='Sending…';card.querySelectorAll('[data-restart]').forEach(x=>x.disabled=true);
-  let ok=false;if(!W3F_KEY){if(!document.querySelector('.preview-tag'))document.body.insertAdjacentHTML('beforeend','<div class="preview-tag">Design preview · nothing was sent</div>');await new Promise(r=>setTimeout(r,RM()?0:900));ok=true}else try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3F_KEY,subject:subject(),from_name:d.name,name:d.name,email:d.email,company:d.co||'-',topic:d.topic,message:d.msg})});const j=await r.json().catch(()=>({}));ok=r.ok&&j.success!==false}catch(_){ok=false}
+  let ok=false;if(!W3F_KEY){if(!document.querySelector('.preview-tag'))document.body.insertAdjacentHTML('beforeend','<div class="preview-tag">Design preview · nothing was sent</div>');await new Promise(r=>setTimeout(r,RM()?0:900));ok=true}else try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:W3F_KEY,subject:subject(),from_name:d.name,name:d.name,email:d.email,company:d.co||'-',topic:d.topic,message:d.msg})});const j=await r.json().catch(()=>({}));ok=r.ok&&j.success!==false;if(ok)keep(d)}catch(_){ok=false}
   card.classList.remove('sending');card.querySelectorAll('[data-restart]').forEach(x=>x.disabled=false);
   if(ok){sent(card)}else{b.disabled=false;b.querySelector('span').textContent='Try again';card.classList.add('err');await ask(`Hmm, that didn’t go through. Try again, or write to me directly at ${EM}.`);const m=th.lastElementChild;if(m){m.querySelector('.bub').insertAdjacentHTML('beforeend',`<div class="alt"><a class="cb" href="mailto:${EM}?subject=${encodeURIComponent(subject())}&body=${encodeURIComponent(bodyTxt())}">${ICON.mail} Open email app</a><button type="button" class="cb" data-copy>${ICON.copy} Copy my email</button></div>`);scroll()}}};
  const sent=async card=>window.SENT(card,{d,ask,th,root,scroll,first:d.name.split(' ')[0],time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),subject:subject(),body:bodyTxt()});
@@ -209,7 +212,7 @@ function toast(m){const t=document.getElementById('toast');t.textContent=m;t.cla
 
 document.querySelector('[data-send]').innerHTML=ICON.send;
 {const C=document.getElementById('chat'),pv=/^#(preview-sent|sent-\d\d)$/.test(location.hash),o={manual:pv};chat(C,o);
- if(W3F_KEY){const n=document.querySelector('[data-note]');if(n)n.textContent='Press Send and your note goes straight to my inbox.'}
+ if(W3F_KEY){const n=document.querySelector('[data-note]');if(n)n.textContent='Press Send and your note goes straight to my inbox. I keep a copy so I can reply.'}
  let run=0;window.SENT_DEMO=async()=>{const me=++run;if(!document.querySelector('.preview-tag'))document.body.insertAdjacentHTML('beforeend','<div class="preview-tag">Design preview · nothing was sent</div>');C.querySelectorAll('.sx-over').forEach(x=>x.remove());C.classList.remove('sx-blur','fin');C.querySelector('[data-thread]').innerHTML='';
   Object.assign(o.api.d,{topic:'A project',name:'Emir',email:'emir@company.com',co:'Waizly',msg:'We’re redesigning our order dashboard and need help with the design system.'});
   await o.api.fin();if(me!==run)return;await new Promise(r=>setTimeout(r,700));if(me!==run)return;const b=C.querySelector('[data-w3f]');b&&b.click()};

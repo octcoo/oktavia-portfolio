@@ -87,6 +87,17 @@ input:focus-visible{outline:0;box-shadow:inset 0 0 0 1.5px var(--a),0 0 0 4px rg
 .ml .go{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px}.ml .go .btn{height:44px}.ml .go .msg{font-size:13.5px;color:var(--t3)}
 .ml .sb{display:flex;align-items:flex-end;gap:12px;margin-bottom:24px}.ml .sb label{flex:1;min-width:0}.ml .sb .btn{flex:none;height:44px}
 .ml .fm{display:grid;gap:28px}
+.ib{display:grid;gap:12px;margin-bottom:40px}.ib label{font-weight:400;gap:8px;max-width:560px}
+.ib select{appearance:none;height:44px;border:0;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line2);padding:0 40px 0 14px;font:400 15px Inter,sans-serif;color:var(--ink);width:100%;text-overflow:ellipsis;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235E5E5E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center}
+.ib select:disabled{color:var(--t4)}.ib select:focus-visible{outline:0;box-shadow:inset 0 0 0 1.5px var(--a),0 0 0 4px rgba(219,39,119,.14)}
+.ib .inf{margin:0;font-size:13.5px;color:var(--t3)}.ib .inf:empty{display:none}
+.nt{border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line);padding:24px;display:grid;gap:14px}
+.nt-h{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}.nt-h span{font-size:13px;color:var(--t4)}
+.nt p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-width:75ch;max-height:260px;overflow:auto}
+.nt-a{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nt-a .em{margin-right:8px;overflow-wrap:anywhere;color:var(--t2)}
+.sg{display:grid;gap:8px;font-size:13px;color:var(--t2)}.sg>div{display:flex;flex-wrap:wrap;gap:8px}
+.ch{height:38px;padding:0 14px;border:0;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line2);font:500 13.5px Inter,sans-serif;color:var(--t2);cursor:pointer}
+.ch:hover{background:var(--surf)}.ch[aria-pressed=true]{background:#FCE7F3;color:#9D174D;box-shadow:none}
 .ml textarea{border:0;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line2);padding:12px 14px;font:400 15px/1.5 Inter,sans-serif;width:100%;resize:vertical;color:var(--ink)}
 .ml textarea:focus-visible{outline:0;box-shadow:inset 0 0 0 1.5px var(--a),0 0 0 4px rgba(219,39,119,.14)}
 .ml ol{margin:0;padding-left:18px;font-size:13.5px;color:var(--t3)}
@@ -282,13 +293,20 @@ body.in-auth .w,body.in-auth .nv{display:none}body.in-auth::before{content:none}
   </section>
   <section id="v-email" hidden>
   <h1>Email</h1>
-  <p class="sub">Write the message, copy it with its design, then paste it into Gmail.</p>
+  <p class="sub">Choose who to reply to, adjust the suggested message, then copy it into Gmail.</p>
+  <div class="ib">
+   <label>Reply to<select id="mlFrom" disabled><option value="">No notes yet</option></select></label>
+   <p class="inf" id="mlInfo" role="status"></p>
+   <article class="nt" id="mlNote" hidden></article>
+  </div>
   <div class="ml">
    <div><div class="sb"><label>Subject<input type="text" id="mlSub" autocomplete="off"></label><button type="button" class="btn btn-s" id="mlCopySub">Copy subject</button></div>
     <div class="pv" id="mlPv"></div>
     <div class="go"><button type="button" class="btn btn-pk" id="mlCopy">Copy email</button><button type="button" class="btn btn-s" id="mlReset">Start over</button><span class="msg" id="mlMsg" role="status"></span></div></div>
    <div class="fm">
     <label>Recipient’s name<input type="text" id="mlName" autocomplete="off" placeholder="e.g. Sarah"></label>
+    <div class="sg"><span>Suggested reply</span><div id="mlKind" role="group" aria-label="Topic"><button type="button" class="ch" data-k="role">Full-time role</button><button type="button" class="ch" data-k="project">A project</button><button type="button" class="ch" data-k="hi">Just saying hi</button></div>
+     <div><span id="mlLang" role="group" aria-label="Language" style="display:flex;gap:8px"><button type="button" class="ch" data-l="en">English</button><button type="button" class="ch" data-l="id">Indonesia</button></span><button type="button" class="ch" id="mlMore">Another version</button></div></div>
     <label>Message<textarea id="mlText" rows="10"></textarea></label>
     <label>Sign-off<input type="text" id="mlBye" autocomplete="off"></label>
     <ol><li>Copy the subject and the email, one at a time.</li><li>In Gmail on a computer, open Compose or Reply.</li><li>Clear the body, then paste each one with Ctrl+V or Cmd+V.</li></ol>
@@ -349,7 +367,7 @@ Object.assign(V,{
  '20':m=>`<div class="ps"><span class="hl" aria-hidden="true"></span><div class="hd"><i aria-hidden="true">OI</i><div><small>Admin pass</small><b>Oktavia Isnania</b></div></div>${FORM(m,{c:'btn-pk'})}</div>`
 });
 LV='12';
-function login(msg=''){out.hidden=true;app.innerHTML='';document.body.className='in-auth l'+LV;auth.innerHTML=V[LV](msg);
+function login(msg=''){ML.lock();out.hidden=true;app.innerHTML='';document.body.className='in-auth l'+LV;auth.innerHTML=V[LV](msg);
  const f=auth.querySelector('form'),b=f.querySelector('[type=submit]'),eye=f.querySelector('.eye');
  eye.onclick=()=>{const s=f.pw.type=='password';f.pw.type=s?'text':'password';eye.textContent=s?'Hide':'Show';eye.setAttribute('aria-pressed',s);eye.setAttribute('aria-label',s?'Hide password':'Show password')};
  const err=t=>{f.querySelector('.er').textContent=t};
@@ -362,7 +380,7 @@ function login(msg=''){out.hidden=true;app.innerHTML='';document.body.className=
   b.disabled=true;const t=b.textContent;b.textContent='Signing in…';err('');
   const r=await fetch(`${SB_URL}/auth/v1/token?grant_type=password`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:em,password:pw})}).catch(()=>null);
   if(!r||!r.ok){b.disabled=false;b.textContent=t;err(r?'That email and password don’t match.':'Couldn’t reach the server. Try again.');f.pw.select();return}
-  const j=await r.json();save({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at});document.body.className='';auth.innerHTML='';list('pending')})}
+  const j=await r.json();save({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at});document.body.className='';auth.innerHTML='';list('pending');ML.load()})}
 
 let rows=[],tab='pending';
 async function list(t){tab=t||tab;out.hidden=false;
@@ -420,8 +438,39 @@ out.onclick=async()=>{fetch(`${SB_URL}/auth/v1/logout`,{method:'POST',headers:hd
 /* ===== email template: inline-styled tables, so the design survives the paste into Gmail ===== */
 const ML=(()=>{
  const $=i=>document.getElementById(i),F=['mlName','mlText','mlBye','mlSub'],KEY='ml-draft';
- const DEF=['',"Thank you so much, your message really made my day 🥹💗 I'm so glad you stopped by and enjoyed looking around.\n\nIf you ever have questions about product design or building a portfolio, feel free to reach out. ✨",'Warm regards,','Thank you for your kind words!'];
- const auto=n=>`Thank you for your kind words${n?', '+n:''}!`;let was='';
+ /* suggested replies: n = first name, c = company */
+ const TP={role:'Full-time role',project:'A project',hi:'Just saying hi'};
+ const at=(c,w)=>c?` ${w} ${c}`:'';
+ const RE={
+  en:{bye:'Warm regards,',
+   role:{sub:(n,c)=>`Thank you for reaching out${n?', '+n:''}!`,t:[
+    c=>`Thank you for reaching out about the role${at(c,'at')}. I'd love to learn more about it.\n\nCould you share a bit about the team, the main responsibilities, the location and the salary range? If it looks like a good fit for both of us, we can find a time to talk.\n\nMy portfolio is linked below if you'd like to see more of my work ✨`,
+    c=>`Thanks for thinking of me for this role${at(c,'at')} 😊\n\nBefore we set up a call, could you send me the job description and tell me what the team is working on right now? It will help me share the most relevant work with you.\n\nLooking forward to hearing more.`]},
+   project:{sub:(n,c)=>`About your project${n?', '+n:''}`,t:[
+    c=>`Thank you for telling me about your project${at(c,'at')}. It sounds interesting, and I'd love to understand it better.\n\nA few questions to start with: who will use it, what should be better once it's done, and do you have a timeline and a budget range in mind?\n\nOnce I know a little more, I can tell you honestly whether I'm the right person to help ✨`,
+    c=>`Thanks for reaching out about your project 😊\n\nCould you share what you have so far, such as a brief, a link or a few screenshots? It would also help to know your timeline and who I'd be working with${at(c,'at')}.\n\nI'll take a look and get back to you with my thoughts.`]},
+   hi:{sub:(n,c)=>`Thank you for your kind words${n?', '+n:''}!`,t:[
+    c=>`Thank you so much, your message really made my day 🥹💗 I'm so glad you stopped by and enjoyed looking around.\n\nIf you ever have questions about product design or building a portfolio, feel free to reach out. ✨`,
+    c=>`What a lovely message to receive, thank you 💗\n\nI'm curious, how did you find my portfolio, and which project did you like the most?`]},
+   student:c=>`Thank you so much, your message really made my day 🥹💗 I'm so glad you stopped by and enjoyed looking around.\n\nAre you studying design too? If you ever have questions about product design or building a portfolio, feel free to reach out. Good luck with your studies! ✨`},
+  id:{bye:'Salam hangat,',
+   role:{sub:(n,c)=>`Terima kasih sudah menghubungi saya${n?', '+n:''}!`,t:[
+    c=>`Terima kasih sudah menghubungi saya tentang posisi ini${at(c,'di')}. Saya tertarik untuk tahu lebih lanjut.\n\nBoleh dibagikan informasi tentang tim, tanggung jawab utama, lokasi kerja, dan kisaran gajinya? Kalau dirasa cocok, kita bisa atur waktu untuk mengobrol.\n\nLink portfolio saya ada di bawah kalau ingin melihat karya saya yang lain ✨`,
+    c=>`Terima kasih sudah mempertimbangkan saya untuk posisi ini${at(c,'di')} 😊\n\nSebelum kita atur jadwal, boleh kirimkan deskripsi pekerjaannya dan ceritakan apa yang sedang dikerjakan tim saat ini? Dengan begitu, saya bisa membagikan karya yang paling relevan.\n\nSaya tunggu kabarnya.`]},
+   project:{sub:(n,c)=>`Tentang project-nya${n?', '+n:''}`,t:[
+    c=>`Terima kasih sudah bercerita tentang project-nya${at(c,'di')}. Kedengarannya menarik, dan saya ingin memahaminya lebih jauh.\n\nBeberapa pertanyaan awal: siapa yang akan memakainya, apa yang ingin diperbaiki, dan apakah sudah ada timeline serta kisaran budget?\n\nSetelah itu, saya bisa sampaikan dengan jujur apakah saya orang yang tepat untuk membantu ✨`,
+    c=>`Terima kasih sudah menghubungi saya soal project ini 😊\n\nBoleh bagikan yang sudah ada sejauh ini, seperti brief, link, atau beberapa screenshot? Saya juga ingin tahu timeline-nya dan akan bekerja dengan siapa saja.\n\nNanti saya pelajari dan kabari lagi.`]},
+   hi:{sub:(n,c)=>`Terima kasih atas pesannya${n?', '+n:''}!`,t:[
+    c=>`Terima kasih banyak, pesannya bikin hari saya jadi menyenangkan 🥹💗 Senang sekali kamu mampir dan menikmati portfolio saya.\n\nKalau ada pertanyaan seputar product design atau cara membuat portfolio, jangan ragu untuk menghubungi saya ya. ✨`,
+    c=>`Senang sekali menerima pesan ini, terima kasih 💗\n\nBoleh tahu, dari mana kamu menemukan portfolio saya, dan project mana yang paling kamu suka?`]},
+   student:c=>`Terima kasih banyak, pesannya bikin hari saya jadi menyenangkan 🥹💗 Senang sekali kamu mampir dan menikmati portfolio saya.\n\nKamu juga kuliah desain? Kalau ada pertanyaan seputar product design atau cara membuat portfolio, jangan ragu untuk menghubungi saya ya. Semangat kuliahnya! ✨`}};
+ const kind=t=>/role|job|hir|lowongan/i.test(t)?'role':/project|proyek/i.test(t)?'project':'hi';
+ const lang=m=>(m.toLowerCase().match(/\b(saya|aku|kami|kamu|kak|yang|dan|untuk|dengan|ini|ingin|mau|bisa|sudah|terima|kasih|halo|tidak|nggak)\b/g)||[]).length>1?'id':'en';
+ const isStu=m=>/\b(student|undergrad\w*|university|college|mahasiswa|mahasiswi|kuliah)\b/i.test(m);
+ let st={k:'hi',l:'en',v:0,co:'',stu:false,id:''},notes=[],mine=false;
+ const R=()=>RE[st.l],opts=()=>[...(st.k=='hi'&&st.stu?[R().student]:[]),...R()[st.k].t];
+ const auto=()=>R()[st.k].sub($('mlName').value.trim(),st.co);
+ let last='';
  const I="font-family:'Inter Tight',Inter,Arial,Helvetica,sans-serif;",K='#0a0a0a',P='#db2777',FT='#fce7f3';
  const link=(u,t,m=0)=>`<a href="${u}" style="${I}margin-left:${m}px;font-size:14px;font-weight:normal;color:#9d174d;text-decoration:underline">${t}</a>`;
  /* weight is set on every run of text: Gmail keeps the bold of whatever was there before the paste */
@@ -433,12 +482,37 @@ const ML=(()=>{
 <tr valign="middle"><td align="left" bgcolor="${FT}" style="background-color:${FT};padding:20px 8px 20px 24px;border-radius:16px 0 0 16px;text-align:left"><span style="${I}font-size:26px;line-height:1.25;color:${K};font-weight:bold;letter-spacing:-1px">oktavia<span style="color:${P}">.</span></span><br><span style="${I}font-size:14px;line-height:1.25;font-weight:normal;color:#5f5f66">Product designer in Jakarta</span></td><td align="right" bgcolor="${FT}" style="background-color:${FT};padding:20px 24px 20px 8px;border-radius:0 16px 16px 0;text-align:right">${link('https://hello-oktavia.vercel.app/','Portfolio')} ${link('https://www.linkedin.com/in/oktaviaisnania/','LinkedIn',10)}</td></tr>
 </tbody></table></td></tr></tbody></table>`};
  const show=()=>{$('mlPv').innerHTML=html()};
- const fill=v=>{F.forEach((id,i)=>$(id).value=typeof v[i]=='string'?v[i]:DEF[i]);was=$('mlName').value.trim();show()};
- const clear=()=>{try{sessionStorage.removeItem(KEY)}catch(_){}$('mlMsg').textContent='';fill(DEF)};
+ const keep=()=>{try{sessionStorage.setItem(KEY,JSON.stringify({v:F.map(x=>$(x).value),st,last,mine}))}catch(_){}};
+ const chips=()=>{document.querySelectorAll('#mlKind button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==st.k));document.querySelectorAll('#mlLang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==st.l))};
+ /* write the suggested reply; asks first when it would replace something typed by hand */
+ const suggest=(next)=>{if(mine&&!confirm('Replace the message you’ve written with a suggested reply?'))return false;
+  Object.assign(st,next);const o=opts();st.v%=o.length;$('mlText').value=o[st.v](st.co);$('mlBye').value=R().bye;$('mlSub').value=last=auto();mine=false;$('mlMsg').textContent='';chips();show();keep();return true};
+ const clear=()=>{mine=false;$('mlName').value='';suggest({k:'hi',l:'en',v:0,co:'',stu:false,id:''});try{sessionStorage.removeItem(KEY)}catch(_){}box()};
+ const day=d=>new Date(d).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+ /* notes from the contact page */
+ const box=msg=>{const s=$('mlFrom'),op=r=>`<option value="${esc(r.id)}">${esc(r.name)} · ${esc(r.topic)} · ${day(r.created_at)}</option>`,g=(t,a)=>a.length?`<optgroup label="${t}">${a.map(op).join('')}</optgroup>`:'';
+  s.innerHTML=`<option value="">${notes.length?'Choose a note…':'No notes yet'}</option>`+g('To reply',notes.filter(r=>!r.replied_at))+g('Replied',notes.filter(r=>r.replied_at));
+  const r=notes.find(x=>x.id==st.id);s.value=r?r.id:'';s.disabled=!notes.length;if(typeof msg=='string')$('mlInfo').textContent=msg;
+  $('mlNote').hidden=!r;if(r)$('mlNote').innerHTML=`<div class="nt-h"><b>${esc(r.name)}</b><span>${esc(r.topic)}${r.company?' · '+esc(r.company):''} · ${day(r.created_at)}</span></div><p>${esc(r.message)}</p><div class="nt-a"><span class="em">${esc(r.email)}</span><button type="button" class="btn btn-s" data-n="copy">Copy address</button><button type="button" class="btn btn-s" data-n="done">${r.replied_at?'Move to “To reply”':'Mark as replied'}</button><button type="button" class="btn btn-d" data-n="del">Delete</button></div>`};
+ const load=async()=>{if(!ses)return;try{notes=await api('/rest/v1/contact_messages?select=*&order=created_at.desc&limit=200')||[];box('')}
+  catch(e){if(e.message=='auth')return;notes=[];box(/PGRST205|42P01|does not exist|schema cache/.test(e.message)?'The inbox isn’t set up yet. Run supabase-messages.sql in Supabase, then refresh.':'Couldn’t load the notes. Refresh to try again.')}};
+ const lock=()=>{notes=[];$('mlNote').innerHTML='';box('')};
+ $('mlFrom').onchange=e=>{const r=notes.find(x=>x.id==e.target.value);if(!r){st.id='';box('');keep();return}
+  const was=$('mlName').value;$('mlName').value=r.name.trim().split(/\s+/)[0];if(!suggest({k:kind(r.topic),l:lang(r.message),v:0,co:r.company||'',stu:isStu(r.message),id:r.id}))$('mlName').value=was;box('')};
+ $('mlNote').addEventListener('click',async e=>{const b=e.target.closest('[data-n]'),r=notes.find(x=>x.id==st.id);if(!b||!r)return;const a=b.dataset.n,say=t=>{$('mlInfo').textContent=t};
+  if(a=='copy'){try{await navigator.clipboard.writeText(r.email);say('Address copied.')}catch(_){say('Couldn’t copy. Select the address and copy it.')}return}
+  if(a=='del'&&!confirm(`Delete ${r.name}’s note for good? The email in Gmail stays.`))return;b.disabled=true;
+  const u=`/rest/v1/contact_messages?id=eq.${encodeURIComponent(r.id)}`;
+  try{if(a=='del'){await api(u,{method:'DELETE'});notes=notes.filter(x=>x!=r);st.id=''}else{const t=r.replied_at?null:new Date().toISOString();await api(u,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({replied_at:t})});r.replied_at=t}
+   box(a=='del'?'Note deleted.':r.replied_at?'Marked as replied.':'Moved to “To reply”.');keep()}catch(err){if(err.message!='auth'){b.disabled=false;say('Couldn’t save. Try again.')}}});
+ $('mlKind').onclick=e=>{const b=e.target.closest('[data-k]');if(b)suggest({k:b.dataset.k,v:0})};
+ $('mlLang').onclick=e=>{const b=e.target.closest('[data-l]');if(b)suggest({l:b.dataset.l})};
+ $('mlMore').onclick=()=>suggest({v:st.v+1});
  F.forEach(i=>$(i).addEventListener('input',()=>{
   /* the subject follows the name until it is edited by hand */
-  if(i=='mlName'){const n=$(i).value.trim();if($('mlSub').value==auto(was))$('mlSub').value=auto(n);was=n}
-  $('mlMsg').textContent='';show();try{sessionStorage.setItem(KEY,JSON.stringify(F.map(x=>$(x).value)))}catch(_){}}));
+  if(i=='mlName'&&$('mlSub').value==last)$('mlSub').value=last=auto();
+  if(i=='mlText')mine=true;
+  $('mlMsg').textContent='';show();keep()}));
  $('mlReset').onclick=()=>{clear();$('mlName').focus()};
  $('mlCopySub').onclick=async()=>{const i=$('mlSub');let ok=false;try{await navigator.clipboard.writeText(i.value);ok=true}catch(_){i.focus();i.select();try{ok=document.execCommand('copy')}catch(_){}}
   $('mlMsg').textContent=ok?'Subject copied.':'Couldn’t copy. The subject is selected, so press Ctrl+C or Cmd+C.'};
@@ -449,8 +523,8 @@ const ML=(()=>{
    document.addEventListener('copy',put);try{document.execCommand('copy')}catch(_){}document.removeEventListener('copy',put);if(ok)s.removeAllRanges()}
   $('mlMsg').textContent=ok?'Email copied. Paste it into Gmail.':'Couldn’t copy. The email is selected, so press Ctrl+C or Cmd+C.'};
  let d=null;try{d=JSON.parse(sessionStorage.getItem(KEY)||'null')}catch(_){}
- fill(Array.isArray(d)?d:DEF);
- return{clear}})();
+ if(d&&Array.isArray(d.v)&&d.st&&RE[d.st.l]&&TP[d.st.k]){st=d.st;last=d.last;mine=!!d.mine;F.forEach((id,i)=>$(id).value=String(d.v[i]??''));chips();show()}else suggest({});
+ return{clear,load,lock}})();
 
 /* header menu: /admin is testimonials, /admin#email is the email template */
 const view=()=>{const v=location.hash=='#email'?'email':'testimonials';
@@ -459,7 +533,7 @@ addEventListener('hashchange',()=>{view();scrollTo(0,0)});view();
 const nv=document.querySelector('.nv'),onS=()=>nv.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',onS,{passive:true});onS();
 
 if(!SB_URL)app.innerHTML='<div class="warn">Supabase isn’t connected yet. Add the Project URL and anon key at the top of this file and in index.html.</div>';
-else ses?list('pending'):login();
+else if(ses){list('pending');ML.load()}else login();
 </script>
 </body>
 </html>
