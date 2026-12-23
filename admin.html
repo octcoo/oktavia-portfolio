@@ -87,14 +87,18 @@ input:focus-visible{outline:0;box-shadow:inset 0 0 0 1.5px var(--a),0 0 0 4px rg
 .ml .go{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px}.ml .go .btn{height:44px}.ml .go .msg{font-size:13.5px;color:var(--t3)}
 .ml .sb{display:flex;align-items:flex-end;gap:12px;margin-bottom:24px}.ml .sb label{flex:1;min-width:0}.ml .sb .btn{flex:none;height:44px}
 .ml .fm{display:grid;gap:28px}
-.ib{display:grid;gap:12px;margin-bottom:40px}.ib label{font-weight:400;gap:8px;max-width:560px}
-.ib select{appearance:none;height:44px;border:0;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line2);padding:0 40px 0 14px;font:400 15px Inter,sans-serif;color:var(--ink);width:100%;text-overflow:ellipsis;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%235E5E5E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center}
-.ib select:disabled{color:var(--t4)}.ib select:focus-visible{outline:0;box-shadow:inset 0 0 0 1.5px var(--a),0 0 0 4px rgba(219,39,119,.14)}
-.ib .inf{margin:0;font-size:13.5px;color:var(--t3)}.ib .inf:empty{display:none}
-.nt{border-radius:20px;background:#fff;box-shadow:0 0 0 1px var(--line);padding:24px;display:grid;gap:14px}
+.cb{display:grid;gap:8px}.cb-f{position:relative}.cb-f input{padding-right:48px!important}
+.cb-f>button{position:absolute;right:2px;top:2px;width:40px;height:40px;border:0;border-radius:10px;background:none;color:var(--t3);display:grid;place-items:center;cursor:pointer}.cb-f>button:hover{color:var(--ink)}
+.cb-f ul{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;max-height:320px;overflow:auto;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line),0 20px 40px -16px rgba(80,20,50,.28)}
+.cb-f li[role=option]{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:10px 12px;border-radius:10px;cursor:pointer}
+.cb-f li b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cb-f li span{font-size:13px;color:var(--t3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cb-f li time{grid-column:2;grid-row:1;font-size:13px;color:var(--t4);white-space:nowrap}.cb-f li em{justify-self:end;font-style:normal;font-size:12.5px;color:#9D174D}
+.cb-f li.on{background:var(--surf)}.cb-f li[aria-selected=true]{background:#FCE7F3}
+.cb-f li.no{padding:12px;font-size:13.5px;color:var(--t4)}
+.inf{margin:0;font-size:13.5px;color:var(--t3)}.inf:empty{display:none}
+.nt{border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line);padding:18px;display:grid;gap:12px;margin-top:4px}
 .nt-h{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline}.nt-h span{font-size:13px;color:var(--t4)}
-.nt p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-width:75ch;max-height:260px;overflow:auto}
-.nt-a{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nt-a .em{margin-right:8px;overflow-wrap:anywhere;color:var(--t2)}
+.nt p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;max-width:75ch;max-height:180px;overflow:auto}
+.nt-a{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nt-a .btn{height:36px;padding:0 13px;font-size:13.5px}.nt-a .em{width:100%;overflow-wrap:anywhere;color:var(--t2)}
 .ml textarea{border:0;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line2);padding:12px 14px;font:400 15px/1.5 Inter,sans-serif;width:100%;resize:vertical;color:var(--ink)}
 .ml textarea:focus-visible{outline:0;box-shadow:inset 0 0 0 1.5px var(--a),0 0 0 4px rgba(219,39,119,.14)}
 .ml ol{margin:0;padding-left:18px;font-size:13.5px;color:var(--t3)}
@@ -291,17 +295,16 @@ body.in-auth .w,body.in-auth .nv{display:none}body.in-auth::before{content:none}
   <section id="v-email" hidden>
   <h1>Email</h1>
   <p class="sub">Choose who to reply to, check the message, then copy it into Gmail.</p>
-  <div class="ib">
-   <label>Reply to<select id="mlFrom" disabled><option value="">No notes yet</option></select></label>
-   <p class="inf" id="mlInfo" role="status"></p>
-   <article class="nt" id="mlNote" hidden></article>
-  </div>
   <div class="ml">
    <div><div class="sb"><label>Subject<input type="text" id="mlSub" autocomplete="off"></label><button type="button" class="btn btn-s" id="mlCopySub">Copy subject</button></div>
     <div class="pv" id="mlPv"></div>
     <div class="go"><button type="button" class="btn btn-pk" id="mlCopy">Copy email</button><button type="button" class="btn btn-s" id="mlReset">Start over</button><span class="msg" id="mlMsg" role="status"></span></div></div>
    <div class="fm">
-    <label>Recipient’s name<input type="text" id="mlName" autocomplete="off" placeholder="e.g. Sarah"></label>
+    <div class="cb"><label for="mlName">Recipient’s name</label>
+     <div class="cb-f"><input type="text" id="mlName" autocomplete="off" placeholder="Choose or type a name" role="combobox" aria-expanded="false" aria-controls="mlList" aria-autocomplete="list"><button type="button" id="mlOpen" tabindex="-1" aria-label="Show people who wrote to you"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <ul id="mlList" role="listbox" aria-label="People who wrote to you" hidden></ul></div>
+     <p class="inf" id="mlInfo" role="status"></p>
+     <article class="nt" id="mlNote" hidden></article></div>
     <label>Message<textarea id="mlText" rows="10"></textarea></label>
     <label>Sign-off<input type="text" id="mlBye" autocomplete="off"></label>
     <ol><li>Copy the subject and the email, one at a time.</li><li>In Gmail on a computer, open Compose or Reply.</li><li>Clear the body, then paste each one with Ctrl+V or Cmd+V.</li></ol>
@@ -454,16 +457,18 @@ const ML=(()=>{
   if('LanguageDetector'in self)try{const d=await LanguageDetector.create(),[x]=await d.detect(m);if(x&&x.confidence>.6&&x.detectedLanguage!='und')return x.detectedLanguage}catch(_){}
   return (m.match(/[^\u0000-\u024f\u1e00-\u206f\u20a0-\u2bff\ufe0f\u{1f000}-\u{1faff}\s]/gu)||[]).length>3?'other':'en'};
  const isStu=m=>/\b(student|undergrad\w*|university|college|mahasiswa|mahasiswi|kuliah)\b/i.test(m);
- const NEW={k:'hi',l:'en',co:'',stu:false,id:'',greet:'Hi'};
+ const NEW={k:'hi',l:'en',co:'',stu:false,id:'',nm:'',greet:'Hi'};
  let st={...NEW},notes=[],mine=false,job=0;
- const R=()=>RE[st.l],auto=()=>R()[st.k].sub($('mlName').value.trim(),st.co);
+ const R=()=>RE[st.l],auto=()=>R()[st.k].sub(first(),st.co);
+ /* a name picked from a note is greeted by its first word; a name typed by hand is used as it is */
+ const first=()=>{const v=$('mlName').value.trim();return v&&v==st.nm&&!/^(mr|mrs|ms|miss|dr|prof|pak|bapak|bu|ibu|mas|mbak|kak)\b/i.test(v)?v.split(/\s+/)[0]:v};
  let last='';
  const I="font-family:'Inter Tight',Inter,Arial,Helvetica,sans-serif;",K='#0a0a0a',P='#db2777',FT='#fce7f3';
  const link=(u,t,m=0)=>`<a href="${u}" style="${I}margin-left:${m}px;font-size:14px;font-weight:normal;color:#9d174d;text-decoration:underline">${t}</a>`;
  /* weight is set on every run of text: Gmail keeps the bold of whatever was there before the paste */
  const N=h=>`<span style="font-weight:normal">${h}</span>`;
  const p=(h,m)=>`<p style="${I}font-size:16px;font-weight:normal;line-height:1.6;color:${K};margin:0 0 ${m}px">${h}</p>`;
- const html=()=>{const [n,t,b]=F.map(i=>$(i).value.trim());
+ const html=()=>{const [,t,b]=F.map(i=>$(i).value.trim()),n=first();
   return `<table width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse"><tbody><tr><td align="center" style="text-align:center;padding:0"><table align="center" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;margin:0 auto;border-collapse:separate"><tbody>
 <tr><td colspan="2" bgcolor="#ffffff" style="background-color:#ffffff;padding:32px 28px;text-align:center"><div style="font-family:Georgia,serif;font-size:80px;line-height:60px;height:48px;color:${P};text-align:center">“</div><div style="${I}font-size:36px;line-height:1.15;font-weight:bold;letter-spacing:-1px;color:${K};margin:0 0 18px">${esc(st.greet)}${n?' '+esc(n):''}.</div>${t.split(/\n\s*\n/).map(x=>p(N(esc(x).replace(/\n/g,'<br>')),16)).join('')}${p(`${N(esc(b))}<br><b style="font-weight:bold">Oktavia Isnania</b>`,0)}</td></tr>
 <tr valign="middle"><td align="left" bgcolor="${FT}" style="background-color:${FT};padding:20px 8px 20px 24px;border-radius:16px 0 0 16px;text-align:left"><span style="${I}font-size:26px;line-height:1.25;color:${K};font-weight:bold;letter-spacing:-1px">oktavia<span style="color:${P}">.</span></span><br><span style="${I}font-size:14px;line-height:1.25;font-weight:normal;color:#5f5f66">Product designer in Jakarta</span></td><td align="right" bgcolor="${FT}" style="background-color:${FT};padding:20px 24px 20px 8px;border-radius:0 16px 16px 0;text-align:right">${link('https://hello-oktavia.vercel.app/','Portfolio')} ${link('https://www.linkedin.com/in/oktaviaisnania/','LinkedIn',10)}</td></tr>
@@ -480,16 +485,28 @@ const ML=(()=>{
    if(me!=job)return;if(mine)return say('');$('mlText').value=ps.join('\n\n');$('mlBye').value=by;$('mlSub').value=su;show();keep();say(`Translated into ${nm} by Chrome. Read it through before you send it.`)}catch(_){no()}};
  const day=d=>new Date(d).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
  /* notes from the contact page */
- const box=msg=>{const s=$('mlFrom'),op=r=>`<option value="${esc(r.id)}">${esc(r.name)} · ${esc(r.topic)} · ${day(r.created_at)}</option>`,g=(t,a)=>a.length?`<optgroup label="${t}">${a.map(op).join('')}</optgroup>`:'';
-  s.innerHTML=`<option value="">${notes.length?'Choose a note…':'No notes yet'}</option>`+g('To reply',notes.filter(r=>!r.replied_at))+g('Replied',notes.filter(r=>r.replied_at));
-  const r=notes.find(x=>x.id==st.id);s.value=r?r.id:'';s.disabled=!notes.length;if(typeof msg=='string')$('mlInfo').textContent=msg;
-  $('mlNote').hidden=!r;if(r)$('mlNote').innerHTML=`<div class="nt-h"><b>${esc(r.name)}</b><span>${esc(r.topic)}${r.company?' · '+esc(r.company):''} · ${day(r.created_at)}</span></div><p>${esc(r.message)}</p><div class="nt-a"><span class="em">${esc(r.email)}</span><button type="button" class="btn btn-s" data-n="copy">Copy address</button><button type="button" class="btn btn-s" data-n="done">${r.replied_at?'Move to “To reply”':'Mark as replied'}</button><button type="button" class="btn btn-d" data-n="del">Delete</button></div>`};
+ const box=msg=>{const r=notes.find(x=>x.id==st.id);if(typeof msg=='string')$('mlInfo').textContent=msg;
+  $('mlNote').hidden=!r;if(r)$('mlNote').innerHTML=`<div class="nt-h"><span>${esc(r.topic)}${r.company?' · '+esc(r.company):''} · ${day(r.created_at)}</span></div><p>${esc(r.message)}</p><div class="nt-a"><span class="em">${esc(r.email)}</span><button type="button" class="btn btn-s" data-n="copy">Copy address</button><button type="button" class="btn btn-s" data-n="done">${r.replied_at?'Move to “To reply”':'Mark as replied'}</button><button type="button" class="btn btn-d" data-n="del">Delete</button></div>`};
  const load=async()=>{if(!ses)return;try{notes=await api('/rest/v1/contact_messages?select=*&order=created_at.desc&limit=200')||[];box('')}
   catch(e){if(e.message=='auth')return;notes=[];box(/PGRST205|42P01|does not exist|schema cache/.test(e.message)?'The inbox isn’t set up yet. Run supabase-messages.sql in Supabase, then refresh.':'Couldn’t load the notes. Refresh to try again.')}};
- const lock=()=>{notes=[];$('mlNote').innerHTML='';box('')};
- $('mlFrom').onchange=async e=>{const r=notes.find(x=>x.id==e.target.value);if(!r){job++;st.id='';box('');keep();return}
-  if(mine&&!confirm('Replace the message you’ve written with a new reply?')){box();return}
-  const me=++job;$('mlName').value=r.name.trim().split(/\s+/)[0];suggest({k:kind(r),l:'en',co:r.company||'',stu:isStu(r.message),id:r.id});box('');
+ const lock=()=>{notes=[];open(false);$('mlNote').innerHTML='';box('')};
+ /* the list under the name field: name, topic and date of each note */
+ let on=-1,vis=[];
+ const open=(o,q='')=>{const u=$('mlList');q=q.trim().toLowerCase();vis=o?[...notes.filter(r=>!r.replied_at),...notes.filter(r=>r.replied_at)].filter(r=>r.name.toLowerCase().includes(q)):[];on=-1;
+  const sh=o&&(vis.length||!q);u.hidden=!sh;$('mlName').setAttribute('aria-expanded',!!sh);$('mlName').removeAttribute('aria-activedescendant');
+  u.innerHTML=!sh?'':vis.length?vis.map((r,i)=>`<li role="option" id="mlO${i}" data-i="${i}" aria-selected="${r.id==st.id}"><b>${esc(r.name)}</b><time>${day(r.created_at)}</time><span>${esc(r.topic)}</span>${r.replied_at?'<em>Replied</em>':''}</li>`).join(''):'<li class="no">No notes yet. You can type a name.</li>'};
+ const mark=i=>{const l=[...$('mlList').querySelectorAll('[role=option]')];if(!l.length)return;on=(i+l.length)%l.length;l.forEach((e,j)=>e.classList.toggle('on',j==on));l[on].scrollIntoView({block:'nearest'});$('mlName').setAttribute('aria-activedescendant',l[on].id)};
+ $('mlOpen').onclick=()=>{const o=$('mlList').hidden;$('mlName').focus();open(o)};
+ $('mlName').addEventListener('click',()=>{if($('mlList').hidden)open(true)});
+ $('mlName').addEventListener('keydown',e=>{const h=$('mlList').hidden;if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();if(h)open(true);mark(on<0?(e.key=='ArrowDown'?0:-1):on+(e.key=='ArrowDown'?1:-1))}else if(e.key=='Enter'&&!h&&on>-1){e.preventDefault();choose(vis[on])}else if(e.key=='Escape'&&!h){e.preventDefault();open(false)}});
+ $('mlName').addEventListener('blur',()=>{open(false);
+  /* another name typed over a picked one: let go of that note, so the reply isn't about the wrong person */
+  const w=x=>x.trim().split(/\s+/)[0].toLowerCase(),v=$('mlName').value;if(st.id&&w(v)!=w(st.nm)){job++;if(mine){Object.assign(st,{id:'',nm:''});keep()}else suggest(NEW);box('')}});
+ $('mlList').addEventListener('mousedown',e=>e.preventDefault());
+ $('mlList').addEventListener('click',e=>{const l=e.target.closest('[data-i]');if(l)choose(vis[l.dataset.i])});
+ const choose=async r=>{open(false);
+  if(mine&&!confirm('Replace the message you’ve written with a new reply?'))return;
+  const me=++job;$('mlName').value=r.name.trim();suggest({nm:r.name.trim(),k:kind(r),l:'en',co:r.company||'',stu:isStu(r.message),id:r.id});box('');
   const l=await lang(r.message);if(me!=job||mine)return;if(RE[l])suggest({l});else translate(l,me)};
  $('mlNote').addEventListener('click',async e=>{const b=e.target.closest('[data-n]'),r=notes.find(x=>x.id==st.id);if(!b||!r)return;const a=b.dataset.n,say=t=>{$('mlInfo').textContent=t};
   if(a=='copy'){try{await navigator.clipboard.writeText(r.email);say('Address copied.')}catch(_){say('Couldn’t copy. Select the address and copy it.')}return}
@@ -500,7 +517,7 @@ const ML=(()=>{
  F.forEach(i=>$(i).addEventListener('input',()=>{
   /* the subject follows the name until it is edited by hand */
   if(i=='mlName'&&$('mlSub').value==last)$('mlSub').value=last=auto();
-  if(i!='mlName')mine=true;
+  if(i!='mlName')mine=true;else open(true,$('mlName').value);
   $('mlMsg').textContent='';show();keep()}));
  $('mlReset').onclick=()=>{clear();$('mlName').focus()};
  $('mlCopySub').onclick=async()=>{const i=$('mlSub');let ok=false;try{await navigator.clipboard.writeText(i.value);ok=true}catch(_){i.focus();i.select();try{ok=document.execCommand('copy')}catch(_){}}
