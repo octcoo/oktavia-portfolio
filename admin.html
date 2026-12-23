@@ -14,7 +14,20 @@
 [hidden]{display:none!important}
 body{margin:0;font:400 15px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
 .w{max-width:880px;margin:0 auto;padding:40px 24px 80px}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:32px}
+/* same navbar as the home page: plain links, pink button */
+body::before{content:"";position:absolute;inset:0 0 auto;height:420px;z-index:-1;pointer-events:none;background:radial-gradient(50% 100% at 15% 0,#FDF1F4,transparent),radial-gradient(45% 100% at 90% 0,#F6ECFB,transparent)}
+.nv{position:sticky;top:0;z-index:40;transition:background-color .3s ease,box-shadow .3s ease}
+.nv.scrolled{background:rgba(255,255,255,.8);-webkit-backdrop-filter:saturate(1.5) blur(16px);backdrop-filter:saturate(1.5) blur(16px);box-shadow:0 1px 0 var(--line)}
+.nv-in{width:min(1200px,100% - 64px);height:72px;margin-inline:auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+.nv .lg{font-size:24px;letter-spacing:-.05em;justify-self:start}
+.nl{display:flex;gap:6px}
+.nl a{padding:7px 14px;border-radius:999px;font-size:14px;font-weight:500;color:var(--t3);text-decoration:none;transition:color .15s ease,background-color .15s ease}
+.nl a:hover{color:var(--ink);background:rgba(10,10,10,.04)}
+.nl a[aria-current]{color:var(--a);background:none}
+.nv .btn{justify-self:end;height:38px;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 20px -8px rgba(219,39,119,.6)}
+.nv .btn svg{transition:transform .2s var(--e)}.nv .btn:hover svg{transform:translateX(2px)}
+@media (max-width:720px){.nv-in{width:calc(100% - 32px);height:64px;gap:8px}.nl{gap:0}}
+@media (max-width:480px){.nv .lg{font-size:21px}.nl a{padding:12px 8px}.nv .btn{padding:0 14px}.nv .btn svg{display:none}}
 .lg{font:600 22px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;color:var(--ink);text-decoration:none}.lg span{color:var(--a)}
 h1{font:600 clamp(28px,4vw,40px)/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;margin:0 0 8px}
 .sub{color:var(--t3);margin:0 0 28px}
@@ -37,7 +50,7 @@ input:focus-visible{outline:0;box-shadow:inset 0 0 0 1.5px var(--a),0 0 0 4px rg
 .tabs b{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:rgba(10,10,10,.06);font-size:12px;font-weight:600;display:grid;place-items:center;font-variant-numeric:tabular-nums}
 .tabs [aria-selected=true] b{background:#FCE7F3;color:#9D174D}
 .list{display:grid;gap:12px}
-.it{display:grid;gap:16px;border-radius:20px;box-shadow:0 0 0 1px var(--line);padding:22px;animation:in .3s var(--e) both}
+.it{background:#fff;display:grid;gap:16px;border-radius:20px;box-shadow:0 0 0 1px var(--line);padding:22px;animation:in .3s var(--e) both}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
 .it .hd{display:flex;align-items:center;gap:12px}
 .it .av{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;background:#F3CFD6;color:#4A1428;display:grid;place-items:center;font-weight:600}
@@ -65,10 +78,9 @@ input:focus-visible{outline:0;box-shadow:inset 0 0 0 1.5px var(--a),0 0 0 4px rg
 .it .or .mv:hover{background:var(--surf)}.it .or .mv:active{transform:scale(.94)}.it .or .mv:disabled{opacity:.35;pointer-events:none}
 .ord .it{transition:box-shadow .2s ease}.ord .it.dg{opacity:.5;box-shadow:0 0 0 2px var(--a)}
 /* ===== email template ===== */
-.nav{margin:0}
 .ml{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px;align-items:start}
 .ml>*{min-width:0}
-.ml .pv{border-radius:20px;box-shadow:0 0 0 1px var(--line);padding:14px;overflow-wrap:anywhere}
+.ml .pv{background:#fff;border-radius:20px;box-shadow:0 0 0 1px var(--line);padding:14px;overflow-wrap:anywhere}
 .ml .go{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}.ml .go .btn{height:44px}.ml .go .msg{font-size:13.5px;color:var(--t3)}
 .ml .sb{display:flex;align-items:flex-end;gap:8px;margin-bottom:14px}.ml .sb label{flex:1;min-width:0}.ml .sb .btn{flex:none;height:44px}
 .ml .fm{display:grid;gap:16px}
@@ -76,10 +88,9 @@ input:focus-visible{outline:0;box-shadow:inset 0 0 0 1.5px var(--a),0 0 0 4px rg
 .ml textarea:focus-visible{outline:0;box-shadow:inset 0 0 0 1.5px var(--a),0 0 0 4px rgba(219,39,119,.14)}
 .ml ol{margin:0;padding-left:18px;font-size:13.5px;color:var(--t3)}
 @media (max-width:720px){.ml{grid-template-columns:minmax(0,1fr)}.ml .fm{order:-1}}
-@media (max-width:560px){header{flex-wrap:wrap}.nav{order:3;width:100%}.nav button{flex:1;justify-content:center}}
 /* ===== sign-in · 10 layouts ===== */
 body:not(.in-auth) #auth{display:none}
-body.in-auth .w{display:none}
+body.in-auth .w,body.in-auth .nv{display:none}body.in-auth::before{content:none}
 #auth{min-height:100dvh;position:relative}
 .au-f{display:grid;gap:14px;width:100%}
 .au-f .pw{position:relative}.au-f .pw input{padding-right:64px}
@@ -252,8 +263,14 @@ body.in-auth .w{display:none}
 </style>
 </head>
 <body>
+<header class="nv">
+  <div class="nv-in">
+    <a class="lg" href="/" aria-label="oktavia, home">oktavia<span>.</span></a>
+    <nav class="nl" aria-label="Admin"><a href="#testimonials" data-v="testimonials" aria-current="page">Testimonials</a><a href="#email" data-v="email">Email</a></nav>
+    <button type="button" class="btn btn-pk" id="out" hidden>Sign out <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+</header>
 <div class="w">
-  <header><a class="lg" href="/">oktavia<span>.</span></a><nav class="tabs nav" aria-label="Admin"><button type="button" data-v="testimonials" aria-selected="true">Testimonials</button><button type="button" data-v="email" aria-selected="false">Email</button></nav><button class="btn btn-s" id="out" hidden>Sign out</button></header>
   <section id="v-testimonials">
   <h1>Testimonials</h1>
   <p class="sub">Approve a note and it joins the carousel on the home page right away. Hidden notes stay saved but never show.</p>
@@ -431,9 +448,9 @@ const ML=(()=>{
 
 /* header menu: /admin is testimonials, /admin#email is the email template */
 const view=()=>{const v=location.hash=='#email'?'email':'testimonials';
- document.querySelectorAll('.nav [data-v]').forEach(b=>{const on=b.dataset.v==v;b.setAttribute('aria-selected',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');document.getElementById('v-'+b.dataset.v).hidden=!on})};
-document.querySelector('.nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)location.hash=b.dataset.v});
-addEventListener('hashchange',view);view();
+ document.querySelectorAll('.nl [data-v]').forEach(b=>{const on=b.dataset.v==v;if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');document.getElementById('v-'+b.dataset.v).hidden=!on})};
+addEventListener('hashchange',()=>{view();scrollTo(0,0)});view();
+const nv=document.querySelector('.nv'),onS=()=>nv.classList.toggle('scrolled',scrollY>8);addEventListener('scroll',onS,{passive:true});onS();
 
 if(!SB_URL)app.innerHTML='<div class="warn">Supabase isn’t connected yet. Add the Project URL and anon key at the top of this file and in index.html.</div>';
 else ses?list('pending'):login();
