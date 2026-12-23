@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Testimonials · review</title>
+<title>Admin · oktavia</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600&display=swap" rel="stylesheet">
@@ -64,6 +64,18 @@ input:focus-visible{outline:0;box-shadow:inset 0 0 0 1.5px var(--a),0 0 0 4px rg
 .it .or .mv{width:34px;height:34px;border:0;border-radius:10px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line2);display:grid;place-items:center;cursor:pointer;transition:background-color .2s ease,transform .15s var(--e)}
 .it .or .mv:hover{background:var(--surf)}.it .or .mv:active{transform:scale(.94)}.it .or .mv:disabled{opacity:.35;pointer-events:none}
 .ord .it{transition:box-shadow .2s ease}.ord .it.dg{opacity:.5;box-shadow:0 0 0 2px var(--a)}
+/* ===== email template ===== */
+.nav{margin:0}
+.ml{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px;align-items:start}
+.ml>*{min-width:0}
+.ml .pv{border-radius:20px;box-shadow:0 0 0 1px var(--line);padding:14px;overflow-wrap:anywhere}
+.ml .go{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}.ml .go .btn{height:44px}.ml .go .msg{font-size:13.5px;color:var(--t3)}
+.ml .fm{display:grid;gap:16px}
+.ml textarea{border:0;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line2);padding:12px 14px;font:400 15px/1.5 Inter,sans-serif;width:100%;resize:vertical;color:var(--ink)}
+.ml textarea:focus-visible{outline:0;box-shadow:inset 0 0 0 1.5px var(--a),0 0 0 4px rgba(219,39,119,.14)}
+.ml ol{margin:0;padding-left:18px;font-size:13.5px;color:var(--t3)}
+@media (max-width:720px){.ml{grid-template-columns:minmax(0,1fr)}.ml .fm{order:-1}}
+@media (max-width:560px){header{flex-wrap:wrap}.nav{order:3;width:100%}.nav button{flex:1;justify-content:center}}
 /* ===== sign-in · 10 layouts ===== */
 body:not(.in-auth) #auth{display:none}
 body.in-auth .w{display:none}
@@ -240,10 +252,26 @@ body.in-auth .w{display:none}
 </head>
 <body>
 <div class="w">
-  <header><a class="lg" href="/">oktavia<span>.</span></a><button class="btn btn-s" id="out" hidden>Sign out</button></header>
+  <header><a class="lg" href="/">oktavia<span>.</span></a><nav class="tabs nav" aria-label="Admin"><button type="button" data-v="testimonials" aria-selected="true">Testimonials</button><button type="button" data-v="email" aria-selected="false">Email</button></nav><button class="btn btn-s" id="out" hidden>Sign out</button></header>
+  <section id="v-testimonials">
   <h1>Testimonials</h1>
   <p class="sub">Approve a note and it joins the carousel on the home page right away. Hidden notes stay saved but never show.</p>
   <div id="app"></div>
+  </section>
+  <section id="v-email" hidden>
+  <h1>Email</h1>
+  <p class="sub">Write the message, copy it with its design, then paste it into Gmail.</p>
+  <div class="ml">
+   <div><div class="pv" id="mlPv"></div>
+    <div class="go"><button type="button" class="btn btn-pk" id="mlCopy">Copy email</button><button type="button" class="btn btn-s" id="mlReset">Start over</button><span class="msg" id="mlMsg" role="status"></span></div></div>
+   <div class="fm">
+    <label>Recipient’s name<input type="text" id="mlName" autocomplete="off" placeholder="e.g. Sarah"></label>
+    <label>Message<textarea id="mlText" rows="10"></textarea></label>
+    <label>Sign-off<input type="text" id="mlBye" autocomplete="off"></label>
+    <ol><li>Copy the email.</li><li>In Gmail on a computer, open Compose or Reply.</li><li>Clear the body, then paste with Ctrl+V or Cmd+V.</li></ol>
+   </div>
+  </div>
+  </section>
 </div>
 <script>
 /* Same values as in index.html */
@@ -364,7 +392,40 @@ let dragId=null;
 app.addEventListener('dragstart',e=>{const it=e.target.closest('.ord .it');if(!it||!e.target.closest('.it')||document.activeElement?.matches('input'))return;dragId=it.dataset.id;it.classList.add('dg');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragId)});
 app.addEventListener('dragover',e=>{if(!dragId)return;const it=e.target.closest('.ord .it');if(!it||it.dataset.id==dragId)return;e.preventDefault();const r=it.getBoundingClientRect(),after=e.clientY>r.top+r.height/2;const d=app.querySelector(`.it[data-id="${dragId}"]`);if(after)it.after(d);else it.before(d)});
 app.addEventListener('dragend',()=>{if(!dragId)return;const ids=[...app.querySelectorAll('.ord .it')].map(x=>x.dataset.id);dragId=null;reorder(ids)});
-out.onclick=async()=>{fetch(`${SB_URL}/auth/v1/logout`,{method:'POST',headers:hdr()}).catch(()=>{});save(null);login()};
+out.onclick=async()=>{fetch(`${SB_URL}/auth/v1/logout`,{method:'POST',headers:hdr()}).catch(()=>{});save(null);ML.clear();login()};
+
+/* ===== email template: inline-styled tables, so the design survives the paste into Gmail ===== */
+const ML=(()=>{
+ const $=i=>document.getElementById(i),F=['mlName','mlText','mlBye'],KEY='ml-draft';
+ const DEF=['',"Thank you so much, your message really made my day 🥹💗 I'm so glad you stopped by and enjoyed looking around.\n\nIf you ever have questions about product design or building a portfolio, feel free to reach out. ✨",'Warm regards,'];
+ const I="font-family:'Inter Tight',Inter,Arial,Helvetica,sans-serif;",K='#0a0a0a',P='#db2777',FT='#fce7f3';
+ const link=(u,t,m=0)=>`<a href="${u}" style="${I}margin-left:${m}px;font-size:14px;color:#9d174d;text-decoration:underline">${t}</a>`;
+ const p=(h,m)=>`<p style="${I}font-size:16px;line-height:1.6;color:${K};margin:0 0 ${m}px">${h}</p>`;
+ const html=()=>{const [n,t,b]=F.map(i=>$(i).value.trim());
+  return `<table width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse"><tbody><tr><td align="center" style="text-align:center;padding:0"><table align="center" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;margin:0 auto;border-collapse:separate"><tbody>
+<tr><td colspan="2" bgcolor="#ffffff" style="background-color:#ffffff;padding:32px 28px;text-align:center"><div style="font-family:Georgia,serif;font-size:80px;line-height:60px;height:48px;color:${P};text-align:center">“</div><div style="${I}font-size:36px;line-height:1.15;font-weight:bold;letter-spacing:-1px;color:${K};margin:0 0 18px">Hi${n?' '+esc(n):''}.</div>${t.split(/\n\s*\n/).map(x=>p(esc(x).replace(/\n/g,'<br>'),16)).join('')}${p(`${esc(b)}<br><b>Oktavia Isnania</b>`,0)}</td></tr>
+<tr valign="middle"><td align="left" bgcolor="${FT}" style="background-color:${FT};padding:20px 8px 20px 24px;border-radius:16px 0 0 16px;text-align:left"><span style="${I}font-size:26px;line-height:1.25;color:${K};font-weight:bold;letter-spacing:-1px">oktavia<span style="color:${P}">.</span></span><br><span style="${I}font-size:14px;line-height:1.25;color:#5f5f66">Product designer in Jakarta</span></td><td align="right" bgcolor="${FT}" style="background-color:${FT};padding:20px 24px 20px 8px;border-radius:0 16px 16px 0;text-align:right">${link('https://hello-oktavia.vercel.app/','Portfolio')} ${link('https://www.linkedin.com/in/oktaviaisnania/','LinkedIn',10)}</td></tr>
+</tbody></table></td></tr></tbody></table>`};
+ const show=()=>{$('mlPv').innerHTML=html()};
+ const fill=v=>{F.forEach((id,i)=>$(id).value=typeof v[i]=='string'?v[i]:DEF[i]);show()};
+ const clear=()=>{try{sessionStorage.removeItem(KEY)}catch(_){}$('mlMsg').textContent='';fill(DEF)};
+ F.forEach(i=>$(i).addEventListener('input',()=>{$('mlMsg').textContent='';show();try{sessionStorage.setItem(KEY,JSON.stringify(F.map(x=>$(x).value)))}catch(_){}}));
+ $('mlReset').onclick=()=>{clear();$('mlName').focus()};
+ $('mlCopy').onclick=async()=>{const h=html(),pl=$('mlPv').innerText;let ok=false;
+  try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([pl],{type:'text/plain'})})]);ok=true}catch(_){}
+  if(!ok){const put=e=>{e.preventDefault();e.clipboardData.setData('text/html',h);e.clipboardData.setData('text/plain',pl);ok=true};
+   const g=document.createRange(),s=getSelection();g.selectNodeContents($('mlPv'));s.removeAllRanges();s.addRange(g);
+   document.addEventListener('copy',put);try{document.execCommand('copy')}catch(_){}document.removeEventListener('copy',put);if(ok)s.removeAllRanges()}
+  $('mlMsg').textContent=ok?'Copied. Paste it into Gmail.':'Couldn’t copy. The email is selected, so press Ctrl+C or Cmd+C.'};
+ let d=null;try{d=JSON.parse(sessionStorage.getItem(KEY)||'null')}catch(_){}
+ fill(Array.isArray(d)?d:DEF);
+ return{clear}})();
+
+/* header menu: /admin is testimonials, /admin#email is the email template */
+const view=()=>{const v=location.hash=='#email'?'email':'testimonials';
+ document.querySelectorAll('.nav [data-v]').forEach(b=>{const on=b.dataset.v==v;b.setAttribute('aria-selected',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');document.getElementById('v-'+b.dataset.v).hidden=!on})};
+document.querySelector('.nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)location.hash=b.dataset.v});
+addEventListener('hashchange',view);view();
 
 if(!SB_URL)app.innerHTML='<div class="warn">Supabase isn’t connected yet. Add the Project URL and anon key at the top of this file and in index.html.</div>';
 else ses?list('pending'):login();
