@@ -13,7 +13,9 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;font:400 15px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
-.w{max-width:880px;margin:0 auto;padding:40px 24px 80px}
+/* same width as the navbar and the home page */
+.w{width:min(1200px,100% - 64px);margin:0 auto;padding:56px 0 112px}
+@media (max-width:720px){.w{width:calc(100% - 32px);padding:32px 0 72px}}
 /* same navbar as the home page: plain links, pink button */
 body::before{content:"";position:absolute;inset:0 0 auto;height:420px;z-index:-1;pointer-events:none;background:radial-gradient(50% 100% at 15% 0,#FDF1F4,transparent),radial-gradient(45% 100% at 90% 0,#F6ECFB,transparent)}
 .nv{position:sticky;top:0;z-index:40;transition:background-color .3s ease,box-shadow .3s ease}
@@ -30,7 +32,7 @@ body::before{content:"";position:absolute;inset:0 0 auto;height:420px;z-index:-1
 @media (max-width:480px){.nv .lg{font-size:21px}.nl a{padding:12px 8px}.nv .btn{padding:0 14px}.nv .btn svg{display:none}}
 .lg{font:600 22px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;color:var(--ink);text-decoration:none}.lg span{color:var(--a)}
 h1{font:600 clamp(28px,4vw,40px)/1.1 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;margin:0 0 8px}
-.sub{color:var(--t3);margin:0 0 28px}
+.sub{color:var(--t3);margin:0 0 40px}@media (max-width:720px){.sub{margin-bottom:28px}}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:999px;font:500 14px Inter,sans-serif;cursor:pointer;transition:transform .15s var(--e),background-color .2s ease}
 .btn:active{transform:scale(.97)}.btn[disabled]{opacity:.5;pointer-events:none}
 .btn-p{background:var(--ink);color:#fff}.btn-p:hover{background:#262626}
@@ -44,13 +46,13 @@ label{display:grid;gap:6px;font-size:13px;font-weight:500;color:var(--t2)}
 input[type=email],input[type=password],input[type=text]{height:44px;border:0;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line2);padding:0 14px;font:400 15px Inter,sans-serif;width:100%}
 input:focus-visible{outline:0;box-shadow:inset 0 0 0 1.5px var(--a),0 0 0 4px rgba(219,39,119,.14)}
 .er{color:#B91C1C;font-size:13.5px;min-height:1em}
-.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--surf);width:max-content;margin-bottom:20px}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--surf);width:max-content;margin-bottom:28px}
 .tabs button{height:36px;padding:0 16px;border:0;border-radius:999px;background:none;font:500 14px Inter,sans-serif;color:var(--t3);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08),0 0 0 1px var(--line)}
 .tabs b{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:rgba(10,10,10,.06);font-size:12px;font-weight:600;display:grid;place-items:center;font-variant-numeric:tabular-nums}
 .tabs [aria-selected=true] b{background:#FCE7F3;color:#9D174D}
-.list{display:grid;gap:12px}
-.it{background:#fff;display:grid;gap:16px;border-radius:20px;box-shadow:0 0 0 1px var(--line);padding:22px;animation:in .3s var(--e) both}
+.list{display:grid;gap:24px}
+.it{background:#fff;display:grid;gap:24px;border-radius:20px;box-shadow:0 0 0 1px var(--line);padding:32px;animation:in .3s var(--e) both}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
 .it .hd{display:flex;align-items:center;gap:12px}
 .it .av{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;background:#F3CFD6;color:#4A1428;display:grid;place-items:center;font-weight:600}
@@ -78,16 +80,18 @@ input:focus-visible{outline:0;box-shadow:inset 0 0 0 1.5px var(--a),0 0 0 4px rg
 .it .or .mv:hover{background:var(--surf)}.it .or .mv:active{transform:scale(.94)}.it .or .mv:disabled{opacity:.35;pointer-events:none}
 .ord .it{transition:box-shadow .2s ease}.ord .it.dg{opacity:.5;box-shadow:0 0 0 2px var(--a)}
 /* ===== email template ===== */
-.ml{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px;align-items:start}
+.ml{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:start}
+.ml label{font-weight:400;gap:8px}
 .ml>*{min-width:0}
-.ml .pv{background:#fff;border-radius:20px;box-shadow:0 0 0 1px var(--line);padding:14px;overflow-wrap:anywhere}
-.ml .go{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}.ml .go .btn{height:44px}.ml .go .msg{font-size:13.5px;color:var(--t3)}
-.ml .sb{display:flex;align-items:flex-end;gap:8px;margin-bottom:14px}.ml .sb label{flex:1;min-width:0}.ml .sb .btn{flex:none;height:44px}
-.ml .fm{display:grid;gap:16px}
+.ml .pv{background:#fff;border-radius:20px;box-shadow:0 0 0 1px var(--line);padding:24px;overflow-wrap:anywhere}
+.ml .go{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px}.ml .go .btn{height:44px}.ml .go .msg{font-size:13.5px;color:var(--t3)}
+.ml .sb{display:flex;align-items:flex-end;gap:12px;margin-bottom:24px}.ml .sb label{flex:1;min-width:0}.ml .sb .btn{flex:none;height:44px}
+.ml .fm{display:grid;gap:28px}
 .ml textarea{border:0;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line2);padding:12px 14px;font:400 15px/1.5 Inter,sans-serif;width:100%;resize:vertical;color:var(--ink)}
 .ml textarea:focus-visible{outline:0;box-shadow:inset 0 0 0 1.5px var(--a),0 0 0 4px rgba(219,39,119,.14)}
 .ml ol{margin:0;padding-left:18px;font-size:13.5px;color:var(--t3)}
-@media (max-width:720px){.ml{grid-template-columns:minmax(0,1fr)}.ml .fm{order:-1}}
+@media (max-width:820px){.ml{grid-template-columns:minmax(0,1fr);gap:40px}.ml .fm{order:-1}}
+@media (max-width:560px){.it{padding:22px;gap:18px}.ml .pv{padding:12px}}
 /* ===== sign-in · 10 layouts ===== */
 body:not(.in-auth) #auth{display:none}
 body.in-auth .w,body.in-auth .nv{display:none}body.in-auth::before{content:none}
@@ -419,12 +423,14 @@ const ML=(()=>{
  const DEF=['',"Thank you so much, your message really made my day 🥹💗 I'm so glad you stopped by and enjoyed looking around.\n\nIf you ever have questions about product design or building a portfolio, feel free to reach out. ✨",'Warm regards,','Thank you for your kind words!'];
  const auto=n=>`Thank you for your kind words${n?', '+n:''}!`;let was='';
  const I="font-family:'Inter Tight',Inter,Arial,Helvetica,sans-serif;",K='#0a0a0a',P='#db2777',FT='#fce7f3';
- const link=(u,t,m=0)=>`<a href="${u}" style="${I}margin-left:${m}px;font-size:14px;color:#9d174d;text-decoration:underline">${t}</a>`;
- const p=(h,m)=>`<p style="${I}font-size:16px;line-height:1.6;color:${K};margin:0 0 ${m}px">${h}</p>`;
+ const link=(u,t,m=0)=>`<a href="${u}" style="${I}margin-left:${m}px;font-size:14px;font-weight:normal;color:#9d174d;text-decoration:underline">${t}</a>`;
+ /* weight is set on every run of text: Gmail keeps the bold of whatever was there before the paste */
+ const N=h=>`<span style="font-weight:normal">${h}</span>`;
+ const p=(h,m)=>`<p style="${I}font-size:16px;font-weight:normal;line-height:1.6;color:${K};margin:0 0 ${m}px">${h}</p>`;
  const html=()=>{const [n,t,b]=F.map(i=>$(i).value.trim());
   return `<table width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse"><tbody><tr><td align="center" style="text-align:center;padding:0"><table align="center" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;margin:0 auto;border-collapse:separate"><tbody>
-<tr><td colspan="2" bgcolor="#ffffff" style="background-color:#ffffff;padding:32px 28px;text-align:center"><div style="font-family:Georgia,serif;font-size:80px;line-height:60px;height:48px;color:${P};text-align:center">“</div><div style="${I}font-size:36px;line-height:1.15;font-weight:bold;letter-spacing:-1px;color:${K};margin:0 0 18px">Hi${n?' '+esc(n):''}.</div>${t.split(/\n\s*\n/).map(x=>p(esc(x).replace(/\n/g,'<br>'),16)).join('')}${p(`${esc(b)}<br><b>Oktavia Isnania</b>`,0)}</td></tr>
-<tr valign="middle"><td align="left" bgcolor="${FT}" style="background-color:${FT};padding:20px 8px 20px 24px;border-radius:16px 0 0 16px;text-align:left"><span style="${I}font-size:26px;line-height:1.25;color:${K};font-weight:bold;letter-spacing:-1px">oktavia<span style="color:${P}">.</span></span><br><span style="${I}font-size:14px;line-height:1.25;color:#5f5f66">Product designer in Jakarta</span></td><td align="right" bgcolor="${FT}" style="background-color:${FT};padding:20px 24px 20px 8px;border-radius:0 16px 16px 0;text-align:right">${link('https://hello-oktavia.vercel.app/','Portfolio')} ${link('https://www.linkedin.com/in/oktaviaisnania/','LinkedIn',10)}</td></tr>
+<tr><td colspan="2" bgcolor="#ffffff" style="background-color:#ffffff;padding:32px 28px;text-align:center"><div style="font-family:Georgia,serif;font-size:80px;line-height:60px;height:48px;color:${P};text-align:center">“</div><div style="${I}font-size:36px;line-height:1.15;font-weight:bold;letter-spacing:-1px;color:${K};margin:0 0 18px">Hi${n?' '+esc(n):''}.</div>${t.split(/\n\s*\n/).map(x=>p(N(esc(x).replace(/\n/g,'<br>')),16)).join('')}${p(`${N(esc(b))}<br><b style="font-weight:bold">Oktavia Isnania</b>`,0)}</td></tr>
+<tr valign="middle"><td align="left" bgcolor="${FT}" style="background-color:${FT};padding:20px 8px 20px 24px;border-radius:16px 0 0 16px;text-align:left"><span style="${I}font-size:26px;line-height:1.25;color:${K};font-weight:bold;letter-spacing:-1px">oktavia<span style="color:${P}">.</span></span><br><span style="${I}font-size:14px;line-height:1.25;font-weight:normal;color:#5f5f66">Product designer in Jakarta</span></td><td align="right" bgcolor="${FT}" style="background-color:${FT};padding:20px 24px 20px 8px;border-radius:0 16px 16px 0;text-align:right">${link('https://hello-oktavia.vercel.app/','Portfolio')} ${link('https://www.linkedin.com/in/oktaviaisnania/','LinkedIn',10)}</td></tr>
 </tbody></table></td></tr></tbody></table>`};
  const show=()=>{$('mlPv').innerHTML=html()};
  const fill=v=>{F.forEach((id,i)=>$(id).value=typeof v[i]=='string'?v[i]:DEF[i]);was=$('mlName').value.trim();show()};
